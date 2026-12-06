@@ -103,6 +103,27 @@ get_current_datetime_schema = {
     },
 }
 
+def run_tool_get_current_datetime(block: dict) -> dict:
+    try:  
+        date_format = block.get("input", {}).get( # type: ignore
+                        "date_format", "%Y-%m-%d %H:%M:%S"
+                    )
+        current_datetime = get_current_datetime(date_format)
+        tool_result ={
+                        "type": "tool_result",
+                        "tool_use_id": block["id"],
+                        "content": [{"type": "text", "text": current_datetime}],
+                        "is_error": False
+                    }
+    except Exception as e:
+        tool_result = {
+                        "type": "tool_result",
+                        "tool_use_id": block["id"],
+                        "content": [{"type": "text", "text": f"Error: {str(e)}"}],
+                        "is_error": True
+                    }
+
+    return tool_result
 
 def run_tools(response):
     tool_results = []
@@ -111,17 +132,8 @@ def run_tools(response):
             continue
 
         if block.get("name") == "get_current_datetime":
-            date_format = block.get("input", {}).get(
-                "date_format", "%Y-%m-%d %H:%M:%S"
-            )
-            current_datetime = get_current_datetime(date_format)
-            tool_results.append(
-                {
-                    "type": "tool_result",
-                    "tool_use_id": block["id"],
-                    "content": [{"type": "text", "text": current_datetime}],
-                }
-            )
+            tool_result = run_tool_get_current_datetime(block)
+            tool_results.append(tool_result)
     return tool_results
 
 
