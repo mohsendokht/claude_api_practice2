@@ -1,0 +1,14 @@
+{
+    "permissions": {
+        "allow": [
+            "Bash(cd * && ../.venv/Scripts/python.exe *.py)",
+            "Read(CLAUDE.md)",
+            "Read(./**/README.md)",
+            "Bash(python --version)",
+            "Bash(pip list)"
+        ],
+        "deny": ["Read(./.env)", "Read(./.env.*)"]
+    },
+    "model": "claude-opus-5-5",
+    "fast": false
+}
