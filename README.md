@@ -86,7 +86,7 @@ uv run ask_claude.py
 | `08_use_mcp` | MCP connector | `uv run "sample_using _linear_mcp.py"` |
 | `09_managed_agent` | Managed Agents | `uv run example_small_managed_agent.py` |
 | `10_Claude_examples_pseudo_code` | One short example per feature | `uv run 001_classify.py`, etc. |
-| `11_mcp_example/*` | MCP client/server CLI app (own uv project) | see the note below |
+| `11_mcp_example/cli_project` | MCP client/server CLI chat app | `uv run main.py`, see the note below |
 
 **File names with spaces** need quotes: `uv run "007_Structured output.py"`.
 
@@ -101,12 +101,21 @@ PYTHONPATH=../00_helpers uv run ask2_claude.py                # bash / macOS / L
 
 **`09_managed_agent/delete_managed_agent.py`** deletes **all** sessions and environments and archives **all** agents in your account. Don't run it on an account that has resources you want to keep.
 
-**`11_mcp_example/cli_project` and `cli_project_COMPLETE`** are separate uv projects, each with its own `pyproject.toml` and `uv.lock`. `cd` into one and run it there. uv then creates a separate `.venv` for that project:
+**`11_mcp_example/cli_project`** uses the shared root environment, which already includes `mcp` and `prompt-toolkit`. It also needs the Claude model ID in the root `.env`:
+
+```
+CLAUDE_MODEL=claude-sonnet-5-5
+USE_UV=1        # optional: start mcp_server.py with "uv run" instead of "python"
+```
+
+Then run it from inside its folder. `main.py` starts `mcp_server.py` for you:
 
 ```bash
-cd 11_mcp_example/cli_project_COMPLETE
+cd 11_mcp_example/cli_project
 uv run main.py
 ```
+
+`uv run mcp_client.py` is a quick connection test. It starts the server, connects and exits without printing anything.
 
 ## Adding a package
 

@@ -8,6 +8,8 @@ dependencies = [
     "anthropic",
     "python-dotenv",
     "pydantic",
+    "mcp[cli]>=1.8.0,<2",
+    "prompt-toolkit>=3.0.51",
 ]
 
 [tool.uv]
