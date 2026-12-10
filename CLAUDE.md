@@ -4,16 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A learning/practice repo for the Claude API ("Building with the Claude API"). Each numbered folder (`01_` … `10-`) is an independent, standalone example script exploring one feature. There is no package, build step, test suite, or linter — scripts are run directly and their output inspected.
+A learning/practice repo for the Claude API ("Building with the Claude API"). Each numbered folder (`01_` … `12_`) is independent and explores one feature; files within a folder may be related. There is no build step, test suite, or linter — scripts are run directly and their output inspected.
 
 ## Setup and running
 
-- Python virtualenv lives at `.venv` (Windows layout). Dependencies: `anthropic`, `python-dotenv`, `pydantic` (installed ad hoc; there is no `requirements.txt`).
-- API key comes from `.env` (`ANTHROPIC_API_KEY=...`); every script calls `load_dotenv()` before constructing `Anthropic()`.
-- Run a script from its own folder, since some write files relative to the CWD (e.g. `04_evaluation` writes `dataset.json`):
+- Managed with **uv**: root `pyproject.toml` (non-package, `[tool.uv] package = false`), `uv.lock`, and `.python-version` (3.11). `uv sync` creates/updates the shared `.venv` at the repo root. Add dependencies with `uv add <pkg>` (never `pip install`), so `pyproject.toml` and `uv.lock` stay in sync. Current deps: `anthropic`, `python-dotenv`, `pydantic`.
+- API key comes from a single root `.env` (`ANTHROPIC_API_KEY=...`); every script calls `load_dotenv()`, which searches upward from the CWD.
+- Run a script from its own folder with `uv run` (it finds the root project's `.venv`), since some write files relative to the CWD (e.g. `04_evaluation` writes `dataset.json`). Quote file names containing spaces:
   ```powershell
-  cd 10-using_claude_code; ..\.venv\Scripts\python.exe classify.py
+  cd 01_ask_claude; uv run ask_claude.py
   ```
+- `02_ask2_claude` needs `00_helpers` on the path: `$env:PYTHONPATH="..\00_helpers"; uv run ask2_claude.py`.
+- `11_mcp_example/cli_project` and `cli_project_COMPLETE` are separate uv projects (own `pyproject.toml`/`uv.lock`/`.venv`); run `uv run main.py` from inside each.
+- `README.md` holds the user-facing setup/run guide; keep it in step when changing setup or adding folders.
 - Running any script makes real, billed API calls. `09_managed_agent/*` additionally creates (and then deletes/archives) Managed Agents resources; `delete_managed_agent.py` deletes **all** sessions/environments and archives **all** agents in the account.
 
 ## Structure notes
@@ -23,3 +26,6 @@ A learning/practice repo for the Claude API ("Building with the Claude API"). Ea
 - Older examples (`01`–`04`) target 4.x models and use patterns now rejected by current models (assistant prefill with stop sequences, `temperature`). Newer ones (`06`–`10`) use Claude 5.x models, server tools, Skills, the MCP connector (`client.beta.messages` + `mcp-client-2025-11-20`), Managed Agents (`client.beta.agents/environments/sessions`), and structured outputs (`messages.parse` with a Pydantic model).
 - `04_evaluation/evaluation02.py` is incomplete: it references an undefined `PromptEvaluator` class.
 - `05_Clinic-Wait-Time/` is a separate Node.js/Express app (not an API example) with JSON-file storage; see its own `README.md` (`npm install`, `npm start`, then `http://localhost:3000/patient` and `/staff`).
+- `10_Claude_examples_pseudo_code/` holds short numbered per-feature examples (`001_classify.py` … `012_thinking_effort.py`); several file names contain spaces.
+- `12_streaming_chat/` is currently empty.
+- On the corporate network, TLS inspection causes `CERTIFICATE_VERIFY_FAILED` with old SDK versions (e.g. `anthropic` 0.51); the locked 2.x SDK works. Fallbacks: `UV_NATIVE_TLS=1` for uv, `truststore.inject_into_ssl()` for scripts.

@@ -35,7 +35,7 @@ def simple_ask():
     print(query)
     response = client.messages.create(
         model=AnthropicModel.HAIKU_4_5.value,
-        max_tokens=1024,
+        max_tokens=100,
         messages=[
             {"role": "user", "content": query}
         ],
