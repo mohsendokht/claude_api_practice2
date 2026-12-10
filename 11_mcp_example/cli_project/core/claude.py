@@ -34,25 +34,26 @@ class Claude:
         self,
         messages,
         system=None,
-        temperature=1.0,
-        stop_sequences=[],
+        stop_sequences=None,
         tools=None,
         thinking=False,
-        thinking_budget=1024,
+        effort=None,
     ) -> Message:
+        # Current models don't accept sampling params (temperature/top_p/top_k).
         params = {
             "model": self.model,
             "max_tokens": 8000,
             "messages": messages,
-            "temperature": temperature,
-            "stop_sequences": stop_sequences,
         }
 
+        if stop_sequences:
+            params["stop_sequences"] = stop_sequences
+
         if thinking:
-            params["thinking"] = {
-                "type": "enabled",
-                "budget_tokens": thinking_budget,
-            }
+            params["thinking"] = {"type": "adaptive"}
+
+        if effort:
+            params["output_config"] = {"effort": effort}
 
         if tools:
             params["tools"] = tools
