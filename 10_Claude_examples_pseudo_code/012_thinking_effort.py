@@ -6,6 +6,9 @@ response = client.messages.create(
     messages=[{"role": "user", "content": "Classify this ticket: ..."}],
 )
 
+if response.stop_reason == "max_tokens":
+    ...  # raise max_tokens or lower effort
+    
 for block in response.content:
     if block.type == "text":
         print(block.text)
