@@ -7,7 +7,8 @@
             "Bash(python --version)",
             "Bash(pip list)"
         ],
-        "deny": ["Read(./.env)", "Read(./.env.*)"]
+        "deny": ["Read(./.env)", "Read(./.env.*)"],
+        "defaultMode": "plan"
     },
     "model": "claude-opus-5-5",
     "fast": false
