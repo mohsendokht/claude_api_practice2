@@ -1,0 +1,7 @@
+{
+  "name": "api-practice",
+  "version": "0.1.0",
+  "description": "Claude Code tooling for the claude_api_practice repo: run examples with uv, modernize old API calls, diagnose connection errors, a document MCP server and a safety hook.",
+  "author": { "name": "Hamid Mohsendokht" },
+  "keywords": ["claude-api", "uv", "examples", "mcp"]
+}

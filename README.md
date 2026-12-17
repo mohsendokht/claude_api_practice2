@@ -125,6 +125,25 @@ uv add <package>
 
 This updates `pyproject.toml` and `uv.lock`. Commit both files so everyone gets the same versions.
 
+## Claude Code plugin
+
+`plugins/api-practice/` is a Claude Code plugin that packages this repo's tooling. It contains the skills and agent from `.claude/`, three slash commands (`/api-practice:run`, `/api-practice:modernize` and `/api-practice:diagnose`), the `11_mcp_example` document MCP server, and a hook that blocks `delete_managed_agent.py` and reads of `.env`. The repo root is also a local marketplace (`.claude-plugin/marketplace.json`). See [plugins/api-practice/README.md](plugins/api-practice/README.md).
+
+To try it without installing:
+
+```bash
+claude --plugin-dir ./plugins/api-practice
+```
+
+To install it, run these from the repo root, inside Claude Code:
+
+```
+/plugin marketplace add ./
+/plugin install api-practice@api-practice-local
+```
+
+To check it after making changes: `claude plugin validate ./plugins/api-practice` and `claude plugin validate .`
+
 ## Troubleshooting
 
 **`anthropic.APIConnectionError: Connection error.` with `CERTIFICATE_VERIFY_FAILED: self signed certificate in certificate chain`**

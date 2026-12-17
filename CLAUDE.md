@@ -18,6 +18,7 @@ A learning/practice repo for the Claude API ("Building with the Claude API"). Ea
 - `11_mcp_example/cli_project` uses the root environment (it has no `pyproject.toml` of its own); run `uv run main.py` from inside it. `main.py` also needs `CLAUDE_MODEL` in `.env`; `USE_UV=1` makes it launch `mcp_server.py` via `uv run` instead of `python`. `app.egg-info/` there is a leftover from when it was a separate project.
 - `README.md` holds the user-facing setup/run guide; keep it in step when changing setup or adding folders.
 - Project skills in `.claude/skills/`: `run-example` (run a script correctly), `modernize-api-call` (fix `temperature`/prefill etc. for the 2.x SDK), `add-example-or-dep` (uv add + README/CLAUDE.md upkeep), `diagnose-connection` (APIConnectionError / TLS).
+- `plugins/api-practice/` is a Claude Code plugin with **copies** of those skills and of `agent_py`, plus commands, the document MCP server (copied from `11_mcp_example/cli_project/mcp_server.py`) and a `PreToolUse` guard hook. The root `.claude-plugin/marketplace.json` lists it as `api-practice@api-practice-local`. When you change `.claude/skills/*`, `.claude/agents/agent_py.md` or `mcp_server.py`, copy the change into the plugin and bump its `version`. Validate with `claude plugin validate ./plugins/api-practice`.
 - Running any script makes real, billed API calls. `09_managed_agent/*` additionally creates (and then deletes/archives) Managed Agents resources; `delete_managed_agent.py` deletes **all** sessions/environments and archives **all** agents in the account.
 
 ## Structure notes

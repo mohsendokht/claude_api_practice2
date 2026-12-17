@@ -1,0 +1,12 @@
+{
+  "name": "api-practice-local",
+  "owner": { "name": "Hamid Mohsendokht" },
+  "metadata": { "description": "Local marketplace for the claude_api_practice repo plugin." },
+  "plugins": [
+    {
+      "name": "api-practice",
+      "source": "./plugins/api-practice",
+      "description": "Skills, agent, commands, document MCP server and safety hook for this repo."
+    }
+  ]
+}
