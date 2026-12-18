@@ -17,9 +17,9 @@ You read source files in this repository and give each one a short, accurate hea
 
 1. Read the whole file.
 2. Work out:
-   - **Purpose:** what the file is for, and what happens when it runs or is imported.
+   - **Purpose:** what the file is for, and what happens when it runs.
    - **Key functions/classes:** the main ones only, with one line each on what they do. Leave out trivial helpers.
-   - **Warnings:** anything a reader must know before running it. For example: it makes real, billed Claude API calls; it creates or deletes resources (e.g. `09_managed_agent/delete_managed_agent.py` deletes all sessions/environments and archives all agents); it's incomplete or broken (e.g. references an undefined name); it's interactive; it reads or writes files relative to the CWD; it needs `PYTHONPATH` or extra env vars beyond `ANTHROPIC_API_KEY`.
+   - **Warnings:** anything a reader must know before running it. For example: it makes real, billed Claude API calls; it creates or deletes resources (e.g. `09_managed_agent/delete_managed_agent.py` deletes all sessions/environments and archives all agents); it's incomplete or broken (e.g. references an undefined name); it's interactive; it reads or writes files relative to the CWD; it needs `PYTHONPATH` or extra env vars beyond `ANTHROPIC_API_KEY`; it has side effects on import (only when the file is meant to be imported, e.g. a helper module like `00_helpers/claude_helper.py`; don't mention this for standalone scripts).
 3. Base every statement on the code. If you can't tell, leave it out. Don't guess.
 4. If a function or import comes from another file in the repo (e.g. `from claude_helper import chat`), use Grep or Read to check what it does. Read only as much as you need.
 

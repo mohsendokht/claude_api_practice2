@@ -1,4 +1,16 @@
-"""Simple example of calling the Claude API."""
+"""Basic Claude Messages API examples: a simple question, a system prompt, and a model comparison.
+
+Running the file calls load_dotenv(), creates a module-level Anthropic client and runs
+simple_ask(). The other examples are commented out at the bottom.
+
+Key functions:
+    AnthropicModel: enum of Claude model IDs.
+    simple_ask(): asks Haiku 4.5 a one-line question and prints the text blocks.
+    ask_with_system(): asks Haiku 4.5 to review buggy code, with a terse-reviewer system prompt.
+    compare_models(): sends one prompt to three models and prints the replies and token usage as JSON.
+
+Warning: makes real, billed Claude API calls.
+"""
 from enum import Enum
 import json
 
