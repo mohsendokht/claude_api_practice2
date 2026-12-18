@@ -1,0 +1,12 @@
+## Acceptance Tests
+
+The Clinic Wait Time Project will be considered complete when the following acceptance criteria are met:
+
+1. Registered patients can view the current number of people waiting in the clinic queue using the system.
+2. Registered patients can view an estimated waiting time that updates automatically when the queue changes.
+3. Clinic staff can add, remove, and update patients in the queue, and changes are reflected in the displayed queue information within 2 minutes.
+4. The system correctly adjusts estimated wait times when patients are added, removed, or when urgent cases require priority treatment.
+5. Patients can access queue information using commonly available devices such as smartphones, tablets, or desktop computers without requiring technical assistance.
+6. The queue display presents information in a clear and easy\-to\-understand format that can be used by patients with limited technical skills.
+7. During testing, at least 80% of wait\-time estimates are within ±10 minutes of the actual waiting time experienced by patients.
+

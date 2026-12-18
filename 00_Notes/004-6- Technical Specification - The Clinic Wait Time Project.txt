@@ -1,0 +1,18 @@
+## Technical Specification
+
+The Clinic Wait Time System will be a browser\-based web application consisting of three main components: a Patient Portal, a Staff Portal, and a Queue Management Service.
+
+The Patient Portal provides a simple web page that displays the current queue length and estimated waiting time. Patients access the service using a smartphone, tablet, or desktop browser without installing software. The page is designed to load within 5 seconds and present queue size and estimated waiting time on a single screen.
+
+The Staff Portal provides authorized clinic staff with the ability to add patients to the queue, remove patients when they have been seen, and update patient status. Each update should require only a few clicks and be completed in less than 2 minutes.
+
+The Queue Management Service stores queue information and calculates estimated waiting times. It maintains the current queue, records patient arrival times, and updates waiting\-time estimates whenever patients are added, removed, or prioritized. The estimate is calculated using the average consultation duration and the number of patients currently waiting.
+
+The system will use a central database containing patient queue records, timestamps, status information, and historical wait\-time data. The Staff Portal communicates with the Queue Management Service through secure APIs. The Patient Portal retrieves queue information through a read\-only API that exposes queue length and estimated wait time without displaying patient\-identifiable information.
+
+Data flow is straightforward: staff update the queue through the Staff Portal, the Queue Management Service recalculates waiting times, the database stores the updated information, and the Patient Portal displays the latest values. Updates should be visible to patients within 2 minutes of staff changes.
+
+To support patient accessibility, the user interface will use large text, clear labels, and a mobile\-responsive layout. Authentication is required only for staff users. Patients access wait\-time information using their clinic registration number or a simple access link provided by the clinic.
+
+This architecture minimizes complexity, reduces implementation cost, supports common devices, and can be expanded in the future to include features such as online queue joining, appointment booking, or SMS notifications.
+
