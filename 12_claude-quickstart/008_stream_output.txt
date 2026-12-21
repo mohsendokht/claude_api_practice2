@@ -1,0 +1,3435 @@
+
+-------    0.59s  event.type: message_start -------
+
+-------    0.60s  event.type: content_block_start -------
+
+-------    2.63s  event.type: content_block_delta -------
+I'm planning a zero
+-------    2.63s  event.type: thinking -------
+
+-------    2.69s  event.type: content_block_delta -------
+-downtime migration of a
+-------    2.69s  event.type: thinking -------
+
+-------    2.69s  event.type: content_block_delta -------
+ 2TB orders table,
+-------    2.69s  event.type: thinking -------
+
+-------    2.69s  event.type: content_block_delta -------
+ and the request is ambigu
+-------    2.69s  event.type: thinking -------
+
+-------    2.69s  event.type: content_block_delta -------
+ous about wh
+-------    2.69s  event.type: thinking -------
+
+-------    2.69s  event.type: content_block_delta -------
+ether this
+-------    2.69s  event.type: thinking -------
+
+-------    2.74s  event.type: content_block_delta -------
+ means a
+-------    2.74s  event.type: thinking -------
+
+-------    2.74s  event.type: content_block_delta -------
+ new database, a new server, a
+-------    2.74s  event.type: thinking -------
+
+-------    2.80s  event.type: content_block_delta -------
+ schema change, or partitio
+-------    2.80s  event.type: thinking -------
+
+-------    2.80s  event.type: content_block_delta -------
+ning. I'll state my
+-------    2.80s  event.type: thinking -------
+
+-------    2.80s  event.type: content_block_delta -------
+ assumptions and l
+-------    2.80s  event.type: thinking -------
+
+-------    2.85s  event.type: content_block_delta -------
+ay out a
+-------    2.85s  event.type: thinking -------
+
+-------    2.85s  event.type: content_block_delta -------
+ plan for the most
+-------    2.85s  event.type: thinking -------
+
+-------    2.89s  event.type: content_block_delta -------
+ common case: moving the table to
+-------    2.89s  event.type: thinking -------
+
+-------    2.89s  event.type: content_block_delta -------
+ a new database or cluster with
+-------    2.89s  event.type: thinking -------
+
+-------    2.94s  event.type: content_block_delta -------
+ change data capture, backfill
+-------    2.94s  event.type: thinking -------
+
+-------    2.94s  event.type: content_block_delta -------
+, verification, cutover,
+-------    2.94s  event.type: thinking -------
+
+-------    2.99s  event.type: content_block_delta -------
+ and rollback,
+-------    2.99s  event.type: thinking -------
+
+-------    2.99s  event.type: content_block_delta -------
+ m
+-------    2.99s  event.type: thinking -------
+
+-------    2.99s  event.type: content_block_delta -------
+entioning the variations along
+-------    2.99s  event.type: thinking -------
+
+-------    3.03s  event.type: content_block_delta -------
+ the way.
+-------    3.03s  event.type: thinking -------
+
+-------    3.03s  event.type: content_block_delta -------
+
+
+
+-------    3.03s  event.type: thinking -------
+
+-------    8.30s  event.type: content_block_delta -------
+I
+-------    8.30s  event.type: thinking -------
+
+-------    8.30s  event.type: content_block_delta -------
+'m working
+-------    8.30s  event.type: thinking -------
+
+-------    8.30s  event.type: content_block_delta -------
+ through the phases in
+-------    8.30s  event.type: thinking -------
+
+-------    8.30s  event.type: content_block_delta -------
+ order
+-------    8.30s  event.type: thinking -------
+
+-------    8.30s  event.type: content_block_delta -------
+: d
+-------    8.30s  event.type: thinking -------
+
+-------    8.34s  event.type: content_block_delta -------
+ependency inventory and
+-------    8.34s  event.type: thinking -------
+
+-------    8.35s  event.type: content_block_delta -------
+ target
+-------    8.35s  event.type: thinking -------
+
+-------    8.35s  event.type: content_block_delta -------
+ schema pr
+-------    8.35s  event.type: thinking -------
+
+-------    8.39s  event.type: content_block_delta -------
+ep, then starting change
+-------    8.39s  event.type: thinking -------
+
+-------    8.39s  event.type: content_block_delta -------
+ data capture before the sn
+-------    8.39s  event.type: thinking -------
+
+-------    8.44s  event.type: content_block_delta -------
+apshot so the backfill
+-------    8.44s  event.type: thinking -------
+
+-------    8.44s  event.type: content_block_delta -------
+ l
+-------    8.44s  event.type: thinking -------
+
+-------    8.49s  event.type: content_block_delta -------
+ines up with a
+-------    8.49s  event.type: thinking -------
+
+-------    8.49s  event.type: content_block_delta -------
+ consistent position.
+-------    8.49s  event.type: thinking -------
+
+-------    8.54s  event.type: content_block_delta -------
+ Next I'm we
+-------    8.54s  event.type: thinking -------
+
+-------    8.54s  event.type: content_block_delta -------
+ighing the backfill timing
+-------    8.54s  event.type: thinking -------
+
+-------    8.54s  event.type: content_block_delta -------
+ (roughly 6 h
+-------    8.54s  event.type: thinking -------
+
+-------    8.59s  event.type: content_block_delta -------
+ours at best
+-------    8.59s  event.type: thinking -------
+
+-------    8.59s  event.type: content_block_delta -------
+,
+-------    8.59s  event.type: thinking -------
+
+-------    8.64s  event.type: content_block_delta -------
+ realistically 12 
+-------    8.64s  event.type: thinking -------
+
+-------    8.64s  event.type: content_block_delta -------
+to 48)
+-------    8.64s  event.type: thinking -------
+
+-------    8.69s  event.type: content_block_delta -------
+ and the ver
+-------    8.69s  event.type: thinking -------
+
+-------    8.69s  event.type: content_block_delta -------
+ification appro
+-------    8.69s  event.type: thinking -------
+
+-------    8.74s  event.type: content_block_delta -------
+ach, and
+-------    8.74s  event.type: thinking -------
+
+-------    8.74s  event.type: content_block_delta -------
+ I
+-------    8.74s  event.type: thinking -------
+
+-------    8.74s  event.type: content_block_delta -------
+'m le
+-------    8.74s  event.type: thinking -------
+
+-------    8.80s  event.type: content_block_delta -------
+aning toward a gradual
+-------    8.80s  event.type: thinking -------
+
+-------    8.80s  event.type: content_block_delta -------
+ read sh
+-------    8.80s  event.type: thinking -------
+
+-------    8.85s  event.type: content_block_delta -------
+ift followed by a short write
+-------    8.85s  event.type: thinking -------
+
+-------    8.85s  event.type: content_block_delta -------
+ freeze for
+-------    8.85s  event.type: thinking -------
+
+-------    8.85s  event.type: content_block_delta -------
+ cutover.
+-------    8.85s  event.type: thinking -------
+
+-------    8.85s  event.type: content_block_delta -------
+
+
+
+-------    8.85s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+I'm mo
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ving on to the cut
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+over details: a
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ brief write
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ fre
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+eze once lag re
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+aches zero, then
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ a sequence bump on
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ the target. I also
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ need re
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+verse replication for rollback
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ and
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ a decommission step after a so
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ak period. Other
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ things to c
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+over are sequence
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ marg
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ins, collation and encoding
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ differences, large transactions,
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ replication sl
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ot WAL retention on the
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ source, and
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ disabling triggers and
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ hand
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ling FKs during apply.
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ I
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+'ll note
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ the dual-write pitf
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+alls and
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ the pre
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ference for CDC, then w
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+rap up with
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ a runbook that has
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ ro
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+les, go/no-go cri
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+teria, and com
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ms, and ask about specif
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+ics at the end.
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+
+
+
+-------   10.28s  event.type: thinking -------
+
+-------   10.28s  event.type: content_block_delta -------
+
+-------   10.28s  event.type: signature -------
+
+-------   10.28s  event.type: content_block_stop -------
+
+-------   10.28s  event.type: content_block_start -------
+
+-------   10.28s  event.type: content_block_delta -------
+#
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ Zero-
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+Downtime Mig
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ration Plan:
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ 2 TB
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ `orders`
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ Table
+
+## Ass
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+umptions
+
+"
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+Move" can m
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ean several things, so
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ this plan assum
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+es the most common and h
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ardest case:
+
+-
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ **Moving
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ `orders`
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ from a source database
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ to a new target
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+** (new c
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+luster, version
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+, cloud
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+, or shard
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+) while the application ke
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+eps reading and
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ writing.
+-
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+ **Relational D
+-------   10.28s  event.type: text -------
+
+-------   10.28s  event.type: content_block_delta -------
+B** (Post
+-------   10.28s  event.type: text -------
+
+-------   10.29s  event.type: content_block_delta -------
+greSQL
+-------   10.29s  event.type: text -------
+
+-------   10.33s  event.type: content_block_delta -------
+ or MySQL
+-------   10.33s  event.type: text -------
+
+-------   10.40s  event.type: content_block_delta -------
+; tool choices
+-------   10.40s  event.type: text -------
+
+-------   10.42s  event.type: content_block_delta -------
+ noted for each).
+-------   10.42s  event.type: text -------
+
+-------   10.46s  event.type: content_block_delta -------
+
+- **Contin
+-------   10.46s  event.type: text -------
+
+-------   10.52s  event.type: content_block_delta -------
+uous writes** (
+-------   10.52s  event.type: text -------
+
+-------   10.58s  event.type: content_block_delta -------
+inserts plus upd
+-------   10.58s  event.type: text -------
+
+-------   10.63s  event.type: content_block_delta -------
+ates to status and similar
+-------   10.63s  event.type: text -------
+
+-------   10.69s  event.type: content_block_delta -------
+ fields), and **a
+-------   10.69s  event.type: text -------
+
+-------   10.74s  event.type: content_block_delta -------
+ primary key exists**
+-------   10.74s  event.type: text -------
+
+-------   10.80s  event.type: content_block_delta -------
+.
+
+If you are only
+-------   10.80s  event.type: text -------
+
+-------   10.84s  event.type: content_block_delta -------
+ changing the schema
+-------   10.84s  event.type: text -------
+
+-------   10.88s  event.type: content_block_delta -------
+ in place or partit
+-------   10.88s  event.type: text -------
+
+-------   10.93s  event.type: content_block_delta -------
+ioning on the same server
+-------   10.93s  event.type: text -------
+
+-------   10.98s  event.type: content_block_delta -------
+, see the variants at
+-------   10.98s  event.type: text -------
+
+-------   11.04s  event.type: content_block_delta -------
+ the end.
+
+---
+-------   11.04s  event.type: text -------
+
+-------   11.09s  event.type: content_block_delta -------
+
+
+## Core Strateg
+-------   11.09s  event.type: text -------
+
+-------   11.14s  event.type: content_block_delta -------
+y
+
+**Snap
+-------   11.14s  event.type: text -------
+
+-------   11.19s  event.type: content_block_delta -------
+shot + Change
+-------   11.19s  event.type: text -------
+
+-------   11.24s  event.type: content_block_delta -------
+ Data Capture (C
+-------   11.24s  event.type: text -------
+
+-------   11.29s  event.type: content_block_delta -------
+DC) → verify
+-------   11.29s  event.type: text -------
+
+-------   11.35s  event.type: content_block_delta -------
+ → shift reads →
+-------   11.35s  event.type: text -------
+
+-------   11.41s  event.type: content_block_delta -------
+ shift writes → ke
+-------   11.41s  event.type: text -------
+
+-------   11.45s  event.type: content_block_delta -------
+ep reverse repl
+-------   11.45s  event.type: text -------
+
+-------   11.50s  event.type: content_block_delta -------
+ication for rollback
+-------   11.50s  event.type: text -------
+
+-------   11.55s  event.type: content_block_delta -------
+.**
+
+Pr
+-------   11.55s  event.type: text -------
+
+-------   11.60s  event.type: content_block_delta -------
+efer CDC
+-------   11.60s  event.type: text -------
+
+-------   11.65s  event.type: content_block_delta -------
+ over application dual-
+-------   11.65s  event.type: text -------
+
+-------   11.70s  event.type: content_block_delta -------
+writes. D
+-------   11.70s  event.type: text -------
+
+-------   11.75s  event.type: content_block_delta -------
+ual-writes are
+-------   11.75s  event.type: text -------
+
+-------   11.80s  event.type: content_block_delta -------
+ not atomic across
+-------   11.80s  event.type: text -------
+
+-------   11.85s  event.type: content_block_delta -------
+ two databases and dr
+-------   11.85s  event.type: text -------
+
+-------   11.90s  event.type: content_block_delta -------
+ift silently.
+-------   11.90s  event.type: text -------
+
+-------   11.95s  event.type: content_block_delta -------
+
+
+---
+
+## Ph
+-------   11.95s  event.type: text -------
+
+-------   12.00s  event.type: content_block_delta -------
+ase 0:
+-------   12.00s  event.type: text -------
+
+-------   12.04s  event.type: content_block_delta -------
+ Discovery and
+-------   12.04s  event.type: text -------
+
+-------   12.09s  event.type: content_block_delta -------
+ Prep (1–
+-------   12.09s  event.type: text -------
+
+-------   12.13s  event.type: content_block_delta -------
+2 weeks
+-------   12.13s  event.type: text -------
+
+-------   12.18s  event.type: content_block_delta -------
+)
+
+**In
+-------   12.18s  event.type: text -------
+
+-------   12.23s  event.type: content_block_delta -------
+ventory everything that
+-------   12.23s  event.type: text -------
+
+-------   12.27s  event.type: content_block_delta -------
+ touches `orders
+-------   12.27s  event.type: text -------
+
+-------   12.32s  event.type: content_block_delta -------
+`:**
+-
+-------   12.32s  event.type: text -------
+
+-------   12.37s  event.type: content_block_delta -------
+ Writers: services,
+-------   12.37s  event.type: text -------
+
+-------   12.43s  event.type: content_block_delta -------
+ cron jobs,
+-------   12.43s  event.type: text -------
+
+-------   12.49s  event.type: content_block_delta -------
+ admin tools, st
+-------   12.49s  event.type: text -------
+
+-------   12.54s  event.type: content_block_delta -------
+ored procedures.
+-------   12.54s  event.type: text -------
+
+-------   12.60s  event.type: content_block_delta -------
+
+- Readers: AP
+-------   12.60s  event.type: text -------
+
+-------   12.64s  event.type: content_block_delta -------
+Is, repor
+-------   12.64s  event.type: text -------
+
+-------   12.68s  event.type: content_block_delta -------
+ting, ETL
+-------   12.68s  event.type: text -------
+
+-------   12.73s  event.type: content_block_delta -------
+, BI, search
+-------   12.73s  event.type: text -------
+
+-------   12.77s  event.type: content_block_delta -------
+ indexers.
+-------   12.77s  event.type: text -------
+
+-------   12.82s  event.type: content_block_delta -------
+
+- Schema depend
+-------   12.82s  event.type: text -------
+
+-------   12.88s  event.type: content_block_delta -------
+encies: foreign
+-------   12.88s  event.type: text -------
+
+-------   12.93s  event.type: content_block_delta -------
+ keys in and out,
+-------   12.93s  event.type: text -------
+
+-------   12.98s  event.type: content_block_delta -------
+ triggers, views,
+-------   12.98s  event.type: text -------
+
+-------   13.04s  event.type: content_block_delta -------
+ sequences/identity
+-------   13.04s  event.type: text -------
+
+-------   13.09s  event.type: content_block_delta -------
+ columns, partitions
+-------   13.09s  event.type: text -------
+
+-------   13.14s  event.type: content_block_delta -------
+, generated columns.
+-------   13.14s  event.type: text -------
+
+-------   13.20s  event.type: content_block_delta -------
+
+- Grep code
+-------   13.20s  event.type: text -------
+
+-------   13.24s  event.type: content_block_delta -------
+ and query logs (
+-------   13.24s  event.type: text -------
+
+-------   13.29s  event.type: content_block_delta -------
+`pg_st
+-------   13.29s  event.type: text -------
+
+-------   13.33s  event.type: content_block_delta -------
+at_statements`
+-------   13.33s  event.type: text -------
+
+-------   13.38s  event.type: content_block_delta -------
+, performance_sch
+-------   13.38s  event.type: text -------
+
+-------   13.43s  event.type: content_block_delta -------
+ema) for the table
+-------   13.43s  event.type: text -------
+
+-------   13.47s  event.type: content_block_delta -------
+ name.
+
+**
+-------   13.47s  event.type: text -------
+
+-------   13.52s  event.type: content_block_delta -------
+Characterize the work
+-------   13.52s  event.type: text -------
+
+-------   13.57s  event.type: content_block_delta -------
+load:**
+-
+-------   13.58s  event.type: text -------
+
+-------   13.63s  event.type: content_block_delta -------
+ Write rate (rows
+-------   13.63s  event.type: text -------
+
+-------   13.69s  event.type: content_block_delta -------
+/sec, peak
+-------   13.69s  event.type: text -------
+
+-------   13.74s  event.type: content_block_delta -------
+ vs. trough),
+-------   13.74s  event.type: text -------
+
+-------   13.80s  event.type: content_block_delta -------
+ update vs. insert
+-------   13.80s  event.type: text -------
+
+-------   13.85s  event.type: content_block_delta -------
+ ratio.
+-------   13.85s  event.type: text -------
+
+-------   13.89s  event.type: content_block_delta -------
+
+- Largest trans
+-------   13.89s  event.type: text -------
+
+-------   13.94s  event.type: content_block_delta -------
+actions. Hu
+-------   13.94s  event.type: text -------
+
+-------   13.99s  event.type: content_block_delta -------
+ge batch updates
+-------   13.99s  event.type: text -------
+
+-------   14.04s  event.type: content_block_delta -------
+ can stall CD
+-------   14.04s  event.type: text -------
+
+-------   14.09s  event.type: content_block_delta -------
+C.
+-
+-------   14.09s  event.type: text -------
+
+-------   14.14s  event.type: content_block_delta -------
+ Hot rows and
+-------   14.14s  event.type: text -------
+
+-------   14.18s  event.type: content_block_delta -------
+ access patterns.
+-------   14.18s  event.type: text -------
+
+-------   14.23s  event.type: content_block_delta -------
+
+
+**Size the
+-------   14.23s  event.type: text -------
+
+-------   14.28s  event.type: content_block_delta -------
+ target:**
+-
+-------   14.28s  event.type: text -------
+
+-------   14.34s  event.type: content_block_delta -------
+ At least 2.5
+-------   14.34s  event.type: text -------
+
+-------   14.40s  event.type: content_block_delta -------
+× the data size for dis
+-------   14.40s  event.type: text -------
+
+-------   14.45s  event.type: content_block_delta -------
+k, to all
+-------   14.45s  event.type: text -------
+
+-------   14.50s  event.type: content_block_delta -------
+ow for index
+-------   14.50s  event.type: text -------
+
+-------   14.55s  event.type: content_block_delta -------
+es, WA
+-------   14.55s  event.type: text -------
+
+-------   14.59s  event.type: content_block_delta -------
+L/binl
+-------   14.59s  event.type: text -------
+
+-------   14.64s  event.type: content_block_delta -------
+og, and b
+-------   14.64s  event.type: text -------
+
+-------   14.69s  event.type: content_block_delta -------
+loat during load
+-------   14.69s  event.type: text -------
+
+-------   14.74s  event.type: content_block_delta -------
+.
+- I
+-------   14.74s  event.type: text -------
+
+-------   14.79s  event.type: content_block_delta -------
+OPS and
+-------   14.79s  event.type: text -------
+
+-------   14.84s  event.type: content_block_delta -------
+ network headroom
+-------   14.84s  event.type: text -------
+
+-------   14.89s  event.type: content_block_delta -------
+. 2 
+-------   14.89s  event.type: text -------
+
+-------   14.94s  event.type: content_block_delta -------
+TB at an
+-------   14.94s  event.type: text -------
+
+-------   15.00s  event.type: content_block_delta -------
+ effective ~50
+-------   15.00s  event.type: text -------
+
+-------   15.04s  event.type: content_block_delta -------
+–100 
+-------   15.04s  event.type: text -------
+
+-------   15.08s  event.type: content_block_delta -------
+MB/
+-------   15.08s  event.type: text -------
+
+-------   15.13s  event.type: content_block_delta -------
+s is about 
+-------   15.13s  event.type: text -------
+
+-------   15.18s  event.type: content_block_delta -------
+6–12 
+-------   15.18s  event.type: text -------
+
+-------   15.24s  event.type: content_block_delta -------
+hours of ra
+-------   15.24s  event.type: text -------
+
+-------   15.29s  event.type: content_block_delta -------
+w copy;
+-------   15.29s  event.type: text -------
+
+-------   15.34s  event.type: content_block_delta -------
+ plan for 
+-------   15.34s  event.type: text -------
+
+-------   15.39s  event.type: content_block_delta -------
+24–48 
+-------   15.39s  event.type: text -------
+
+-------   15.44s  event.type: content_block_delta -------
+hours with thro
+-------   15.44s  event.type: text -------
+
+-------   15.49s  event.type: content_block_delta -------
+ttling.
+-------   15.49s  event.type: text -------
+
+-------   15.55s  event.type: content_block_delta -------
+
+
+**Check source
+-------   15.55s  event.type: text -------
+
+-------   15.60s  event.type: content_block_delta -------
+ headroom.
+-------   15.60s  event.type: text -------
+
+-------   15.64s  event.type: content_block_delta -------
+** CDC
+-------   15.64s  event.type: text -------
+
+-------   15.68s  event.type: content_block_delta -------
+ retains WA
+-------   15.68s  event.type: text -------
+
+-------   15.73s  event.type: content_block_delta -------
+L/binl
+-------   15.73s  event.type: text -------
+
+-------   15.77s  event.type: content_block_delta -------
+og on the source
+-------   15.77s  event.type: text -------
+
+-------   15.82s  event.type: content_block_delta -------
+ until it's consum
+-------   15.82s  event.type: text -------
+
+-------   15.88s  event.type: content_block_delta -------
+ed. Make s
+-------   15.88s  event.type: text -------
+
+-------   15.93s  event.type: content_block_delta -------
+ure source disk can
+-------   15.93s  event.type: text -------
+
+-------   15.98s  event.type: content_block_delta -------
+ absorb rough
+-------   15.98s  event.type: text -------
+
+-------   16.04s  event.type: content_block_delta -------
+ly 2 days
+-------   16.04s  event.type: text -------
+
+-------   16.09s  event.type: content_block_delta -------
+ of log retention,
+-------   16.09s  event.type: text -------
+
+-------   16.14s  event.type: content_block_delta -------
+ and alert on it
+-------   16.14s  event.type: text -------
+
+-------   16.20s  event.type: content_block_delta -------
+.
+
+**Cho
+-------   16.20s  event.type: text -------
+
+-------   16.24s  event.type: content_block_delta -------
+ose tooling:
+-------   16.24s  event.type: text -------
+
+-------   16.28s  event.type: content_block_delta -------
+**
+
+| Sc
+-------   16.28s  event.type: text -------
+
+-------   16.33s  event.type: content_block_delta -------
+enario | Options |
+-------   16.33s  event.type: text -------
+
+-------   16.39s  event.type: content_block_delta -------
+
+|---|---|
+-------   16.39s  event.type: text -------
+
+-------   16.44s  event.type: content_block_delta -------
+
+| Postgres
+-------   16.44s  event.type: text -------
+
+-------   16.49s  event.type: content_block_delta -------
+ → Postgres |
+-------   16.49s  event.type: text -------
+
+-------   16.54s  event.type: content_block_delta -------
+ Native logical replication
+-------   16.54s  event.type: text -------
+
+-------   16.59s  event.type: content_block_delta -------
+ (publication/subsc
+-------   16.59s  event.type: text -------
+
+-------   16.64s  event.type: content_block_delta -------
+ription), pglogical
+-------   16.64s  event.type: text -------
+
+-------   16.69s  event.type: content_block_delta -------
+ |
+| MySQ
+-------   16.69s  event.type: text -------
+
+-------   16.75s  event.type: content_block_delta -------
+L → MySQL
+-------   16.75s  event.type: text -------
+
+-------   16.80s  event.type: content_block_delta -------
+ | Replica + repl
+-------   16.80s  event.type: text -------
+
+-------   16.84s  event.type: content_block_delta -------
+ication filters,
+-------   16.84s  event.type: text -------
+
+-------   16.89s  event.type: content_block_delta -------
+ Vitess `M
+-------   16.89s  event.type: text -------
+
+-------   16.94s  event.type: content_block_delta -------
+oveTables`
+-------   16.94s  event.type: text -------
+
+-------   16.98s  event.type: content_block_delta -------
+, or gh-
+-------   16.98s  event.type: text -------
+
+-------   17.03s  event.type: content_block_delta -------
+ost-style |
+-------   17.03s  event.type: text -------
+
+-------   17.08s  event.type: content_block_delta -------
+
+| Cross
+-------   17.08s  event.type: text -------
+
+-------   17.13s  event.type: content_block_delta -------
+-engine / c
+-------   17.13s  event.type: text -------
+
+-------   17.17s  event.type: content_block_delta -------
+loud | AW
+-------   17.17s  event.type: text -------
+
+-------   17.23s  event.type: content_block_delta -------
+S DMS, G
+-------   17.23s  event.type: text -------
+
+-------   17.28s  event.type: content_block_delta -------
+CP Datastream
+-------   17.28s  event.type: text -------
+
+-------   17.34s  event.type: content_block_delta -------
+, Debezium →
+-------   17.34s  event.type: text -------
+
+-------   17.40s  event.type: content_block_delta -------
+ Kafka → s
+-------   17.40s  event.type: text -------
+
+-------   17.44s  event.type: content_block_delta -------
+ink |
+
+**
+-------   17.44s  event.type: text -------
+
+-------   17.49s  event.type: content_block_delta -------
+Prepare the
+-------   17.49s  event.type: text -------
+
+-------   17.54s  event.type: content_block_delta -------
+ target schema:**
+-------   17.54s  event.type: text -------
+
+-------   17.59s  event.type: content_block_delta -------
+
+- Create the
+-------   17.59s  event.type: text -------
+
+-------   17.64s  event.type: content_block_delta -------
+ table with the **prim
+-------   17.64s  event.type: text -------
+
+-------   17.69s  event.type: content_block_delta -------
+ary key only**.
+-------   17.69s  event.type: text -------
+
+-------   17.74s  event.type: content_block_delta -------
+ Defer second
+-------   17.74s  event.type: text -------
+
+-------   17.79s  event.type: content_block_delta -------
+ary indexes,
+-------   17.79s  event.type: text -------
+
+-------   17.85s  event.type: content_block_delta -------
+ FKs, and
+-------   17.85s  event.type: text -------
+
+-------   17.90s  event.type: content_block_delta -------
+ triggers until after
+-------   17.90s  event.type: text -------
+
+-------   17.95s  event.type: content_block_delta -------
+ the bulk load
+-------   17.95s  event.type: text -------
+
+-------   18.00s  event.type: content_block_delta -------
+, which makes lo
+-------   18.00s  event.type: text -------
+
+-------   18.05s  event.type: content_block_delta -------
+ading 3–5
+-------   18.05s  event.type: text -------
+
+-------   18.09s  event.type: content_block_delta -------
+× faster.
+-------   18.09s  event.type: text -------
+
+-------   18.14s  event.type: content_block_delta -------
+
+- Match collation
+-------   18.14s  event.type: text -------
+
+-------   18.19s  event.type: content_block_delta -------
+, encoding,
+-------   18.19s  event.type: text -------
+
+-------   18.24s  event.type: content_block_delta -------
+ timezone handling
+-------   18.24s  event.type: text -------
+
+-------   18.29s  event.type: content_block_delta -------
+, numeric prec
+-------   18.29s  event.type: text -------
+
+-------   18.34s  event.type: content_block_delta -------
+ision, and JS
+-------   18.34s  event.type: text -------
+
+-------   18.39s  event.type: content_block_delta -------
+ON types exactly
+-------   18.39s  event.type: text -------
+
+-------   18.43s  event.type: content_block_delta -------
+. These are the us
+-------   18.43s  event.type: text -------
+
+-------   18.48s  event.type: content_block_delta -------
+ual sources of sil
+-------   18.48s  event.type: text -------
+
+-------   18.54s  event.type: content_block_delta -------
+ent diffs.
+-------   18.54s  event.type: text -------
+
+-------   18.60s  event.type: content_block_delta -------
+
+
+**Instrument the
+-------   18.60s  event.type: text -------
+
+-------   18.65s  event.type: content_block_delta -------
+ app:**
+-------   18.65s  event.type: text -------
+
+-------   18.69s  event.type: content_block_delta -------
+
+- Put a
+-------   18.69s  event.type: text -------
+
+-------   18.74s  event.type: content_block_delta -------
+ **data-access
+-------   18.74s  event.type: text -------
+
+-------   18.79s  event.type: content_block_delta -------
+ abstraction
+-------   18.79s  event.type: text -------
+
+-------   18.84s  event.type: content_block_delta -------
+** in front of
+-------   18.84s  event.type: text -------
+
+-------   18.88s  event.type: content_block_delta -------
+ `orders`
+-------   18.88s  event.type: text -------
+
+-------   18.93s  event.type: content_block_delta -------
+ if one does
+-------   18.93s  event.type: text -------
+
+-------   18.98s  event.type: content_block_delta -------
+n't exist
+-------   18.98s  event.type: text -------
+
+-------   19.02s  event.type: content_block_delta -------
+.
+-
+-------   19.02s  event.type: text -------
+
+-------   19.08s  event.type: content_block_delta -------
+ Add feature flags
+-------   19.08s  event.type: text -------
+
+-------   19.14s  event.type: content_block_delta -------
+: `orders.
+-------   19.14s  event.type: text -------
+
+-------   19.20s  event.type: content_block_delta -------
+read_source = {
+-------   19.20s  event.type: text -------
+
+-------   19.24s  event.type: content_block_delta -------
+old, new, sh
+-------   19.24s  event.type: text -------
+
+-------   19.28s  event.type: content_block_delta -------
+adow}` and
+-------   19.28s  event.type: text -------
+
+-------   19.33s  event.type: content_block_delta -------
+ `orders.write
+-------   19.33s  event.type: text -------
+
+-------   19.37s  event.type: content_block_delta -------
+_target = {old
+-------   19.37s  event.type: text -------
+
+-------   19.42s  event.type: content_block_delta -------
+, new}`.
+-------   19.42s  event.type: text -------
+
+-------   19.48s  event.type: content_block_delta -------
+
+
+---
+
+## Phase
+-------   19.48s  event.type: text -------
+
+-------   19.53s  event.type: content_block_delta -------
+ 1: Start C
+-------   19.53s  event.type: text -------
+
+-------   19.59s  event.type: content_block_delta -------
+DC, Then
+-------   19.59s  event.type: text -------
+
+-------   19.64s  event.type: content_block_delta -------
+ Snapshot
+-------   19.64s  event.type: text -------
+
+-------   19.69s  event.type: content_block_delta -------
+
+
+Order matters here. **
+-------   19.69s  event.type: text -------
+
+-------   19.74s  event.type: content_block_delta -------
+Capture the change st
+-------   19.74s  event.type: text -------
+
+-------   19.80s  event.type: content_block_delta -------
+ream position first**, then
+-------   19.80s  event.type: text -------
+
+-------   19.85s  event.type: content_block_delta -------
+ take a snapsh
+-------   19.85s  event.type: text -------
+
+-------   19.89s  event.type: content_block_delta -------
+ot consistent with
+-------   19.89s  event.type: text -------
+
+-------   19.94s  event.type: content_block_delta -------
+ that position. This gu
+-------   19.94s  event.type: text -------
+
+-------   19.99s  event.type: content_block_delta -------
+arantees no g
+-------   19.99s  event.type: text -------
+
+-------   20.03s  event.type: content_block_delta -------
+ap and no double-
+-------   20.03s  event.type: text -------
+
+-------   20.08s  event.type: content_block_delta -------
+apply.
+
+-
+-------   20.08s  event.type: text -------
+
+-------   20.12s  event.type: content_block_delta -------
+ **Postgres
+-------   20.12s  event.type: text -------
+
+-------   20.17s  event.type: content_block_delta -------
+:** create the publ
+-------   20.17s  event.type: text -------
+
+-------   20.23s  event.type: content_block_delta -------
+ication and replication slot
+-------   20.23s  event.type: text -------
+
+-------   20.28s  event.type: content_block_delta -------
+. Use `CRE
+-------   20.28s  event.type: text -------
+
+-------   20.34s  event.type: content_block_delta -------
+ATE SUBS
+-------   20.34s  event.type: text -------
+
+-------   20.42s  event.type: content_block_delta -------
+CRIPTION
+-------   20.42s  event.type: text -------
+
+-------   20.45s  event.type: content_block_delta -------
+ ... WITH
+-------   20.45s  event.type: text -------
+
+-------   20.50s  event.type: content_block_delta -------
+ (copy_data
+-------   20.50s  event.type: text -------
+
+-------   20.54s  event.type: content_block_delta -------
+ = true)`,
+-------   20.54s  event.type: text -------
+
+-------   20.59s  event.type: content_block_delta -------
+ or export a snap
+-------   20.59s  event.type: text -------
+
+-------   20.64s  event.type: content_block_delta -------
+shot from the sl
+-------   20.64s  event.type: text -------
+
+-------   20.68s  event.type: content_block_delta -------
+ot creation and cop
+-------   20.68s  event.type: text -------
+
+-------   20.73s  event.type: content_block_delta -------
+y with that snap
+-------   20.73s  event.type: text -------
+
+-------   20.78s  event.type: content_block_delta -------
+shot.
+-
+-------   20.78s  event.type: text -------
+
+-------   20.83s  event.type: content_block_delta -------
+ **MySQL
+-------   20.83s  event.type: text -------
+
+-------   20.88s  event.type: content_block_delta -------
+:** record the GT
+-------   20.88s  event.type: text -------
+
+-------   20.94s  event.type: content_block_delta -------
+ID set, take a cons
+-------   20.94s  event.type: text -------
+
+-------   21.00s  event.type: content_block_delta -------
+istent dump (`
+-------   21.00s  event.type: text -------
+
+-------   21.04s  event.type: content_block_delta -------
+mydumper`
+-------   21.04s  event.type: text -------
+
+-------   21.08s  event.type: content_block_delta -------
+ with `--trx
+-------   21.08s  event.type: text -------
+
+-------   21.13s  event.type: content_block_delta -------
+-consistency-
+-------   21.13s  event.type: text -------
+
+-------   21.17s  event.type: content_block_delta -------
+only`, or a
+-------   21.17s  event.type: text -------
+
+-------   21.22s  event.type: content_block_delta -------
+ Percona Xtra
+-------   21.22s  event.type: text -------
+
+-------   21.28s  event.type: content_block_delta -------
+Backup-based appro
+-------   21.28s  event.type: text -------
+
+-------   21.33s  event.type: content_block_delta -------
+ach), then start replication
+-------   21.33s  event.type: text -------
+
+-------   21.38s  event.type: content_block_delta -------
+ from that GTID.
+-------   21.38s  event.type: text -------
+
+-------   21.44s  event.type: content_block_delta -------
+
+- **DMS
+-------   21.44s  event.type: text -------
+
+-------   21.49s  event.type: content_block_delta -------
+/Debezium:
+-------   21.49s  event.type: text -------
+
+-------   21.54s  event.type: content_block_delta -------
+** use the "full load
+-------   21.54s  event.type: text -------
+
+-------   21.60s  event.type: content_block_delta -------
+ + ongoing repl
+-------   21.60s  event.type: text -------
+
+-------   21.64s  event.type: content_block_delta -------
+ication" mode
+-------   21.64s  event.type: text -------
+
+-------   21.69s  event.type: content_block_delta -------
+, which handles this
+-------   21.69s  event.type: text -------
+
+-------   21.74s  event.type: content_block_delta -------
+ ordering for you
+-------   21.74s  event.type: text -------
+
+-------   21.79s  event.type: content_block_delta -------
+.
+
+**Back
+-------   21.79s  event.type: text -------
+
+-------   21.84s  event.type: content_block_delta -------
+fill guidel
+-------   21.84s  event.type: text -------
+
+-------   21.89s  event.type: content_block_delta -------
+ines:**
+-
+-------   21.89s  event.type: text -------
+
+-------   21.94s  event.type: content_block_delta -------
+ Chunk by
+-------   21.94s  event.type: text -------
+
+-------   21.99s  event.type: content_block_delta -------
+ PK range (e
+-------   21.99s  event.type: text -------
+
+-------   22.05s  event.type: content_block_delta -------
+.g., 50
+-------   22.05s  event.type: text -------
+
+-------   22.10s  event.type: content_block_delta -------
+k–500k r
+-------   22.10s  event.type: text -------
+
+-------   22.15s  event.type: content_block_delta -------
+ows per chunk
+-------   22.15s  event.type: text -------
+
+-------   22.20s  event.type: content_block_delta -------
+), parallel work
+-------   22.20s  event.type: text -------
+
+-------   22.25s  event.type: content_block_delta -------
+ers, **thrott
+-------   22.25s  event.type: text -------
+
+-------   22.30s  event.type: content_block_delta -------
+led** on source repl
+-------   22.30s  event.type: text -------
+
+-------   22.35s  event.type: content_block_delta -------
+ica lag, C
+-------   22.35s  event.type: text -------
+
+-------   22.40s  event.type: content_block_delta -------
+PU, and I
+-------   22.40s  event.type: text -------
+
+-------   22.45s  event.type: content_block_delta -------
+O.
+-
+-------   22.45s  event.type: text -------
+
+-------   22.50s  event.type: content_block_delta -------
+ Read from a **source
+-------   22.50s  event.type: text -------
+
+-------   22.55s  event.type: content_block_delta -------
+ replica** if poss
+-------   22.55s  event.type: text -------
+
+-------   22.60s  event.type: content_block_delta -------
+ible, not the prim
+-------   22.60s  event.type: text -------
+
+-------   22.65s  event.type: content_block_delta -------
+ary.
+-
+-------   22.65s  event.type: text -------
+
+-------   22.70s  event.type: content_block_delta -------
+ Make chunks id
+-------   22.70s  event.type: text -------
+
+-------   22.75s  event.type: content_block_delta -------
+empotent (up
+-------   22.75s  event.type: text -------
+
+-------   22.80s  event.type: content_block_delta -------
+sert) so fail
+-------   22.80s  event.type: text -------
+
+-------   22.84s  event.type: content_block_delta -------
+ed chunks can
+-------   22.84s  event.type: text -------
+
+-------   22.89s  event.type: content_block_delta -------
+ be retried.
+-
+-------   22.89s  event.type: text -------
+
+-------   22.94s  event.type: content_block_delta -------
+ Log progress per ch
+-------   22.94s  event.type: text -------
+
+-------   22.99s  event.type: content_block_delta -------
+unk so the job can
+-------   22.99s  event.type: text -------
+
+-------   23.04s  event.type: content_block_delta -------
+ resume.
+
+**After
+-------   23.04s  event.type: text -------
+
+-------   23.09s  event.type: content_block_delta -------
+ the bulk load:
+-------   23.09s  event.type: text -------
+
+-------   23.14s  event.type: content_block_delta -------
+**
+- Build sec
+-------   23.15s  event.type: text -------
+
+-------   23.19s  event.type: content_block_delta -------
+ondary indexes on
+-------   23.19s  event.type: text -------
+
+-------   23.25s  event.type: content_block_delta -------
+ the target (`CRE
+-------   23.25s  event.type: text -------
+
+-------   23.30s  event.type: content_block_delta -------
+ATE INDEX
+-------   23.30s  event.type: text -------
+
+-------   23.35s  event.type: content_block_delta -------
+ CONCURREN
+-------   23.35s  event.type: text -------
+
+-------   23.40s  event.type: content_block_delta -------
+TLY` in
+-------   23.40s  event.type: text -------
+
+-------   23.45s  event.type: content_block_delta -------
+ Postgres).
+-------   23.45s  event.type: text -------
+
+-------   23.49s  event.type: content_block_delta -------
+
+- Add FK
+-------   23.49s  event.type: text -------
+
+-------   23.54s  event.type: content_block_delta -------
+s as `NO
+-------   23.54s  event.type: text -------
+
+-------   23.59s  event.type: content_block_delta -------
+T VALID`
+-------   23.59s  event.type: text -------
+
+-------   23.64s  event.type: content_block_delta -------
+, then `VAL
+-------   23.64s  event.type: text -------
+
+-------   23.69s  event.type: content_block_delta -------
+IDATE`
+-------   23.69s  event.type: text -------
+
+-------   23.74s  event.type: content_block_delta -------
+ separately.
+-
+-------   23.74s  event.type: text -------
+
+-------   23.79s  event.type: content_block_delta -------
+ Run `AN
+-------   23.79s  event.type: text -------
+
+-------   23.83s  event.type: content_block_delta -------
+ALYZE`
+-------   23.83s  event.type: text -------
+
+-------   23.88s  event.type: content_block_delta -------
+ so the planner has
+-------   23.88s  event.type: text -------
+
+-------   23.94s  event.type: content_block_delta -------
+ statistics.
+
+---
+-------   23.94s  event.type: text -------
+
+-------   24.00s  event.type: content_block_delta -------
+
+
+## Phase 
+-------   24.00s  event.type: text -------
+
+-------   24.04s  event.type: content_block_delta -------
+2: Cat
+-------   24.04s  event.type: text -------
+
+-------   24.08s  event.type: content_block_delta -------
+ch-Up
+-------   24.08s  event.type: text -------
+
+-------   24.13s  event.type: content_block_delta -------
+ and Steady-
+-------   24.13s  event.type: text -------
+
+-------   24.19s  event.type: content_block_delta -------
+State Replication
+-------   24.19s  event.type: text -------
+
+-------   24.24s  event.type: content_block_delta -------
+
+
+- Monitor
+-------   24.24s  event.type: text -------
+
+-------   24.29s  event.type: content_block_delta -------
+ **replication lag
+-------   24.29s  event.type: text -------
+
+-------   24.34s  event.type: content_block_delta -------
+**, both secon
+-------   24.34s  event.type: text -------
+
+-------   24.39s  event.type: content_block_delta -------
+ds and bytes
+-------   24.39s  event.type: text -------
+
+-------   24.44s  event.type: content_block_delta -------
+. Target sub
+-------   24.44s  event.type: text -------
+
+-------   24.49s  event.type: content_block_delta -------
+-second lag at
+-------   24.49s  event.type: text -------
+
+-------   24.55s  event.type: content_block_delta -------
+ peak.
+-
+-------   24.55s  event.type: text -------
+
+-------   24.60s  event.type: content_block_delta -------
+ Monitor **
+-------   24.60s  event.type: text -------
+
+-------   24.65s  event.type: content_block_delta -------
+source log retention
+-------   24.65s  event.type: text -------
+
+-------   24.70s  event.type: content_block_delta -------
+** and alert
+-------   24.70s  event.type: text -------
+
+-------   24.75s  event.type: content_block_delta -------
+ well before disk
+-------   24.75s  event.type: text -------
+
+-------   24.80s  event.type: content_block_delta -------
+ is at risk
+-------   24.80s  event.type: text -------
+
+-------   24.84s  event.type: content_block_delta -------
+.
+- **
+-------   24.84s  event.type: text -------
+
+-------   24.90s  event.type: content_block_delta -------
+Disable tri
+-------   24.90s  event.type: text -------
+
+-------   24.94s  event.type: content_block_delta -------
+ggers** on
+-------   24.94s  event.type: text -------
+
+-------   24.99s  event.type: content_block_delta -------
+ the target during ap
+-------   24.99s  event.type: text -------
+
+-------   25.04s  event.type: content_block_delta -------
+ply, or 
+-------   25.04s  event.type: text -------
+
+-------   25.09s  event.type: content_block_delta -------
+ensure they don
+-------   25.09s  event.type: text -------
+
+-------   25.14s  event.type: content_block_delta -------
+'t double-f
+-------   25.14s  event.type: text -------
+
+-------   25.20s  event.type: content_block_delta -------
+ire side effects.
+-------   25.20s  event.type: text -------
+
+-------   25.24s  event.type: content_block_delta -------
+ In Postg
+-------   25.24s  event.type: text -------
+
+-------   25.28s  event.type: content_block_delta -------
+res, set `
+-------   25.28s  event.type: text -------
+
+-------   25.33s  event.type: content_block_delta -------
+session_replication
+-------   25.33s  event.type: text -------
+
+-------   25.37s  event.type: content_block_delta -------
+_role = repl
+-------   25.37s  event.type: text -------
+
+-------   25.45s  event.type: content_block_delta -------
+ica` for the ap
+-------   25.45s  event.type: text -------
+
+-------   25.48s  event.type: content_block_delta -------
+ply worker.
+-------   25.48s  event.type: text -------
+
+-------   25.53s  event.type: content_block_delta -------
+
+- Let it run
+-------   25.53s  event.type: text -------
+
+-------   25.58s  event.type: content_block_delta -------
+ for **several days**
+-------   25.58s  event.type: text -------
+
+-------   25.64s  event.type: content_block_delta -------
+, including a peak
+-------   25.64s  event.type: text -------
+
+-------   25.69s  event.type: content_block_delta -------
+ traffic window,
+-------   25.69s  event.type: text -------
+
+-------   25.75s  event.type: content_block_delta -------
+ before proceeding
+-------   25.75s  event.type: text -------
+
+-------   25.80s  event.type: content_block_delta -------
+.
+
+---
+
+##
+-------   25.80s  event.type: text -------
+
+-------   25.84s  event.type: content_block_delta -------
+ Phase 
+-------   25.84s  event.type: text -------
+
+-------   25.89s  event.type: content_block_delta -------
+3: Verification
+-------   25.89s  event.type: text -------
+
+-------   25.94s  event.type: content_block_delta -------
+ (Don't
+-------   25.94s  event.type: text -------
+
+-------   25.99s  event.type: content_block_delta -------
+ Skip)
+
+1
+-------   25.99s  event.type: text -------
+
+-------   26.04s  event.type: content_block_delta -------
+. **Counts
+-------   26.04s  event.type: text -------
+
+-------   26.09s  event.type: content_block_delta -------
+:** row counts
+-------   26.09s  event.type: text -------
+
+-------   26.15s  event.type: content_block_delta -------
+ per PK range or
+-------   26.15s  event.type: text -------
+
+-------   26.20s  event.type: content_block_delta -------
+ per day of `created
+-------   26.20s  event.type: text -------
+
+-------   26.25s  event.type: content_block_delta -------
+_at`.
+-------   26.25s  event.type: text -------
+
+-------   26.30s  event.type: content_block_delta -------
+
+2. **Chec
+-------   26.30s  event.type: text -------
+
+-------   26.35s  event.type: content_block_delta -------
+ksums:** h
+-------   26.35s  event.type: text -------
+
+-------   26.40s  event.type: content_block_delta -------
+ash rows per ch
+-------   26.40s  event.type: text -------
+
+-------   26.45s  event.type: content_block_delta -------
+unk on both s
+-------   26.45s  event.type: text -------
+
+-------   26.50s  event.type: content_block_delta -------
+ides and compare,
+-------   26.50s  event.type: text -------
+
+-------   26.55s  event.type: content_block_delta -------
+ e.g. `
+-------   26.55s  event.type: text -------
+
+-------   26.59s  event.type: content_block_delta -------
+md5(string_
+-------   26.59s  event.type: text -------
+
+-------   26.64s  event.type: content_block_delta -------
+agg(row::
+-------   26.64s  event.type: text -------
+
+-------   26.69s  event.type: content_block_delta -------
+text, '' 
+-------   26.69s  event.type: text -------
+
+-------   26.74s  event.type: content_block_delta -------
+ORDER BY
+-------   26.74s  event.type: text -------
+
+-------   26.79s  event.type: content_block_delta -------
+ id))` per range
+-------   26.79s  event.type: text -------
+
+-------   26.84s  event.type: content_block_delta -------
+, or `pt
+-------   26.84s  event.type: text -------
+
+-------   26.89s  event.type: content_block_delta -------
+-table-checks
+-------   26.89s  event.type: text -------
+
+-------   26.94s  event.type: content_block_delta -------
+um` / `p
+-------   26.94s  event.type: text -------
+
+-------   27.00s  event.type: content_block_delta -------
+t-table-sync
+-------   27.00s  event.type: text -------
+
+-------   27.04s  event.type: content_block_delta -------
+` on MySQ
+-------   27.04s  event.type: text -------
+
+-------   27.09s  event.type: content_block_delta -------
+L. Re-
+-------   27.09s  event.type: text -------
+
+-------   27.13s  event.type: content_block_delta -------
+check mismatched
+-------   27.13s  event.type: text -------
+
+-------   27.18s  event.type: content_block_delta -------
+ chunks after l
+-------   27.18s  event.type: text -------
+
+-------   27.22s  event.type: content_block_delta -------
+ag settles, since
+-------   27.22s  event.type: text -------
+
+-------   27.28s  event.type: content_block_delta -------
+ they may just be in
+-------   27.28s  event.type: text -------
+
+-------   27.32s  event.type: content_block_delta -------
+-flight changes.
+-------   27.32s  event.type: text -------
+
+-------   27.38s  event.type: content_block_delta -------
+
+3. **Sh
+-------   27.38s  event.type: text -------
+
+-------   27.43s  event.type: content_block_delta -------
+adow reads:**
+-------   27.43s  event.type: text -------
+
+-------   27.49s  event.type: content_block_delta -------
+ set the flag to `
+-------   27.49s  event.type: text -------
+
+-------   27.54s  event.type: content_block_delta -------
+shadow`. The
+-------   27.54s  event.type: text -------
+
+-------   27.60s  event.type: content_block_delta -------
+ app reads from both,
+-------   27.60s  event.type: text -------
+
+-------   27.65s  event.type: content_block_delta -------
+ serves the old
+-------   27.65s  event.type: text -------
+
+-------   27.69s  event.type: content_block_delta -------
+ result, and log
+-------   27.69s  event.type: text -------
+
+-------   27.74s  event.type: content_block_delta -------
+s diffs
+-------   27.74s  event.type: text -------
+
+-------   27.79s  event.type: content_block_delta -------
+. Run this
+-------   27.79s  event.type: text -------
+
+-------   27.84s  event.type: content_block_delta -------
+ for days and dr
+-------   27.84s  event.type: text -------
+
+-------   27.89s  event.type: content_block_delta -------
+ive the diff
+-------   27.89s  event.type: text -------
+
+-------   27.94s  event.type: content_block_delta -------
+ rate to z
+-------   27.94s  event.type: text -------
+
+-------   27.99s  event.type: content_block_delta -------
+ero, or expl
+-------   27.99s  event.type: text -------
+
+-------   28.03s  event.type: content_block_delta -------
+ain every diff
+-------   28.03s  event.type: text -------
+
+-------   28.08s  event.type: content_block_delta -------
+.
+4.
+-------   28.08s  event.type: text -------
+
+-------   28.14s  event.type: content_block_delta -------
+ **Performance:
+-------   28.14s  event.type: text -------
+
+-------   28.20s  event.type: content_block_delta -------
+** replay production que
+-------   28.20s  event.type: text -------
+
+-------   28.24s  event.type: content_block_delta -------
+ries against the target and comp
+-------   28.24s  event.type: text -------
+
+-------   28.28s  event.type: content_block_delta -------
+are p50/p99
+-------   28.28s  event.type: text -------
+
+-------   28.33s  event.type: content_block_delta -------
+ latency and query pl
+-------   28.33s  event.type: text -------
+
+-------   28.38s  event.type: content_block_delta -------
+ans.
+
+**Go/
+-------   28.38s  event.type: text -------
+
+-------   28.43s  event.type: content_block_delta -------
+no-go criteria:
+-------   28.43s  event.type: text -------
+
+-------   28.48s  event.type: content_block_delta -------
+**
+- Zero un
+-------   28.48s  event.type: text -------
+
+-------   28.54s  event.type: content_block_delta -------
+explained diffs.
+-------   28.54s  event.type: text -------
+
+-------   28.59s  event.type: content_block_delta -------
+
+- Lag under 
+-------   28.59s  event.type: text -------
+
+-------   28.64s  event.type: content_block_delta -------
+1 second at peak.
+-------   28.64s  event.type: text -------
+
+-------   28.70s  event.type: content_block_delta -------
+
+- Target p99 
+-------   28.70s  event.type: text -------
+
+-------   28.74s  event.type: content_block_delta -------
+latency at or below source.
+-------   28.75s  event.type: text -------
+
+-------   28.80s  event.type: content_block_delta -------
+
+- Rollback path
+-------   28.80s  event.type: text -------
+
+-------   28.85s  event.type: content_block_delta -------
+ tested.
+
+---
+-------   28.85s  event.type: text -------
+
+-------   28.89s  event.type: content_block_delta -------
+
+
+## Phase 4
+-------   28.89s  event.type: text -------
+
+-------   28.94s  event.type: content_block_delta -------
+: Cut Over
+-------   28.94s  event.type: text -------
+
+-------   28.99s  event.type: content_block_delta -------
+ Reads (G
+-------   28.99s  event.type: text -------
+
+-------   29.04s  event.type: content_block_delta -------
+radual)
+
+-
+-------   29.04s  event.type: text -------
+
+-------   29.09s  event.type: content_block_delta -------
+ Shift reads to the
+-------   29.09s  event.type: text -------
+
+-------   29.14s  event.type: content_block_delta -------
+ target: 1% →
+-------   29.14s  event.type: text -------
+
+-------   29.19s  event.type: content_block_delta -------
+ 10% → 50
+-------   29.19s  event.type: text -------
+
+-------   29.23s  event.type: content_block_delta -------
+% → 100%,
+-------   29.23s  event.type: text -------
+
+-------   29.28s  event.type: content_block_delta -------
+ watching errors, lat
+-------   29.28s  event.type: text -------
+
+-------   29.34s  event.type: content_block_delta -------
+ency, and diff logs
+-------   29.34s  event.type: text -------
+
+-------   29.40s  event.type: content_block_delta -------
+.
+- Keep **
+-------   29.40s  event.type: text -------
+
+-------   29.44s  event.type: content_block_delta -------
+read-your
+-------   29.44s  event.type: text -------
+
+-------   29.49s  event.type: content_block_delta -------
+-writes
+-------   29.49s  event.type: text -------
+
+-------   29.53s  event.type: content_block_delta -------
+** in m
+-------   29.53s  event.type: text -------
+
+-------   29.58s  event.type: content_block_delta -------
+ind. While
+-------   29.58s  event.type: text -------
+
+-------   29.62s  event.type: content_block_delta -------
+ writes still
+-------   29.62s  event.type: text -------
+
+-------   29.67s  event.type: content_block_delta -------
+ go to the
+-------   29.67s  event.type: text -------
+
+-------   29.72s  event.type: content_block_delta -------
+ source, a user
+-------   29.72s  event.type: text -------
+
+-------   29.78s  event.type: content_block_delta -------
+ may write and then
+-------   29.78s  event.type: text -------
+
+-------   29.83s  event.type: content_block_delta -------
+ read from a target
+-------   29.83s  event.type: text -------
+
+-------   29.89s  event.type: content_block_delta -------
+ lagging by
+-------   29.89s  event.type: text -------
+
+-------   29.95s  event.type: content_block_delta -------
+ 200 
+-------   29.95s  event.type: text -------
+
+-------   30.00s  event.type: content_block_delta -------
+ms. Either
+-------   30.00s  event.type: text -------
+
+-------   30.05s  event.type: content_block_delta -------
+ route reads that
+-------   30.05s  event.type: text -------
+
+-------   30.09s  event.type: content_block_delta -------
+ follow a write
+-------   30.10s  event.type: text -------
+
+-------   30.14s  event.type: content_block_delta -------
+ to the source,
+-------   30.14s  event.type: text -------
+
+-------   30.19s  event.type: content_block_delta -------
+ or only shift
+-------   30.19s  event.type: text -------
+
+-------   30.24s  event.type: content_block_delta -------
+ read paths that
+-------   30.24s  event.type: text -------
+
+-------   30.29s  event.type: content_block_delta -------
+ tolerate
+-------   30.29s  event.type: text -------
+
+-------   30.34s  event.type: content_block_delta -------
+ lag first (
+-------   30.34s  event.type: text -------
+
+-------   30.39s  event.type: content_block_delta -------
+reporting,
+-------   30.39s  event.type: text -------
+
+-------   30.43s  event.type: content_block_delta -------
+ history pages).
+-------   30.43s  event.type: text -------
+
+-------   30.48s  event.type: content_block_delta -------
+
+
+---
+
+##
+-------   30.48s  event.type: text -------
+
+-------   30.54s  event.type: content_block_delta -------
+ Phase 5
+-------   30.54s  event.type: text -------
+
+-------   30.60s  event.type: content_block_delta -------
+: Cut
+-------   30.60s  event.type: text -------
+
+-------   30.65s  event.type: content_block_delta -------
+ Over Writes
+-------   30.65s  event.type: text -------
+
+-------   30.69s  event.type: content_block_delta -------
+
+
+This is the only step
+-------   30.69s  event.type: text -------
+
+-------   30.74s  event.type: content_block_delta -------
+ that needs care.
+-------   30.74s  event.type: text -------
+
+-------   30.79s  event.type: content_block_delta -------
+ There are two approa
+-------   30.79s  event.type: text -------
+
+-------   30.84s  event.type: content_block_delta -------
+ches.
+
+### Option
+-------   30.84s  event.type: text -------
+
+-------   30.90s  event.type: content_block_delta -------
+ A (Recommended
+-------   30.90s  event.type: text -------
+
+-------   30.96s  event.type: content_block_delta -------
+): Brief Write
+-------   30.96s  event.type: text -------
+
+-------   31.02s  event.type: content_block_delta -------
+ Freeze,
+-------   31.02s  event.type: text -------
+
+-------   31.07s  event.type: content_block_delta -------
+ Seconds Long
+-------   31.08s  event.type: text -------
+
+-------   31.13s  event.type: content_block_delta -------
+
+
+This is "no downt
+-------   31.13s  event.type: text -------
+
+-------   31.19s  event.type: content_block_delta -------
+ime" for practical pur
+-------   31.19s  event.type: text -------
+
+-------   31.25s  event.type: content_block_delta -------
+poses. Reads
+-------   31.25s  event.type: text -------
+
+-------   31.30s  event.type: content_block_delta -------
+ stay up thro
+-------   31.30s  event.type: text -------
+
+-------   31.34s  event.type: content_block_delta -------
+ughout, and
+-------   31.34s  event.type: text -------
+
+-------   31.39s  event.type: content_block_delta -------
+ writes see a
+-------   31.39s  event.type: text -------
+
+-------   31.43s  event.type: content_block_delta -------
+ few seconds
+-------   31.43s  event.type: text -------
+
+-------   31.48s  event.type: content_block_delta -------
+ of added latency
+-------   31.48s  event.type: text -------
+
+-------   31.52s  event.type: content_block_delta -------
+.
+
+1.
+-------   31.52s  event.type: text -------
+
+-------   31.57s  event.type: content_block_delta -------
+ Pre-
+-------   31.57s  event.type: text -------
+
+-------   31.63s  event.type: content_block_delta -------
+stage: rever
+-------   31.63s  event.type: text -------
+
+-------   31.68s  event.type: content_block_delta -------
+se replication (target
+-------   31.68s  event.type: text -------
+
+-------   31.74s  event.type: content_block_delta -------
+ → source) is config
+-------   31.74s  event.type: text -------
+
+-------   31.79s  event.type: content_block_delta -------
+ured but not started.
+-------   31.79s  event.type: text -------
+
+-------   31.85s  event.type: content_block_delta -------
+ On-call is in
+-------   31.85s  event.type: text -------
+
+-------   31.90s  event.type: content_block_delta -------
+ the room.
+2
+-------   31.90s  event.type: text -------
+
+-------   31.95s  event.type: content_block_delta -------
+. Block writes
+-------   31.95s  event.type: text -------
+
+-------   32.00s  event.type: content_block_delta -------
+ to `orders`
+-------   32.00s  event.type: text -------
+
+-------   32.05s  event.type: content_block_delta -------
+ on the source.
+-------   32.05s  event.type: text -------
+
+-------   32.10s  event.type: content_block_delta -------
+ Hold them in the
+-------   32.10s  event.type: text -------
+
+-------   32.14s  event.type: content_block_delta -------
+ app with a short que
+-------   32.14s  event.type: text -------
+
+-------   32.19s  event.type: content_block_delta -------
+ue or retry,
+-------   32.19s  event.type: text -------
+
+-------   32.24s  event.type: content_block_delta -------
+ or set the table or
+-------   32.24s  event.type: text -------
+
+-------   32.29s  event.type: content_block_delta -------
+ user read-only.
+-------   32.29s  event.type: text -------
+
+-------   32.34s  event.type: content_block_delta -------
+
+3. W
+-------   32.34s  event.type: text -------
+
+-------   32.39s  event.type: content_block_delta -------
+ait for CDC
+-------   32.39s  event.type: text -------
+
+-------   32.45s  event.type: content_block_delta -------
+ lag to reach **
+-------   32.45s  event.type: text -------
+
+-------   32.49s  event.type: content_block_delta -------
+exactly 0
+-------   32.49s  event.type: text -------
+
+-------   32.54s  event.type: content_block_delta -------
+**. Confir
+-------   32.54s  event.type: text -------
+
+-------   32.60s  event.type: content_block_delta -------
+m by comparing L
+-------   32.60s  event.type: text -------
+
+-------   32.65s  event.type: content_block_delta -------
+SN/GTID
+-------   32.65s  event.type: text -------
+
+-------   32.71s  event.type: content_block_delta -------
+ positions, not just the
+-------   32.71s  event.type: text -------
+
+-------   32.76s  event.type: content_block_delta -------
+ lag metric.
+-------   32.76s  event.type: text -------
+
+-------   32.82s  event.type: content_block_delta -------
+
+4. **Bump
+-------   32.82s  event.type: text -------
+
+-------   32.88s  event.type: content_block_delta -------
+ sequences/identity
+-------   32.88s  event.type: text -------
+
+-------   32.93s  event.type: content_block_delta -------
+** on the target to `
+-------   32.93s  event.type: text -------
+
+-------   32.99s  event.type: content_block_delta -------
+max(id) + saf
+-------   32.99s  event.type: text -------
+
+-------   33.04s  event.type: content_block_delta -------
+ety margin`.
+-------   33.04s  event.type: text -------
+
+-------   33.10s  event.type: content_block_delta -------
+ Logical replication does not
+-------   33.10s  event.type: text -------
+
+-------   33.15s  event.type: content_block_delta -------
+ carry sequence values
+-------   33.15s  event.type: text -------
+
+-------   33.20s  event.type: content_block_delta -------
+ in Postgres.
+-------   33.20s  event.type: text -------
+
+-------   33.25s  event.type: content_block_delta -------
+
+5. Flip
+-------   33.25s  event.type: text -------
+
+-------   33.30s  event.type: content_block_delta -------
+ `orders.write_
+-------   33.30s  event.type: text -------
+
+-------   33.35s  event.type: content_block_delta -------
+target = new`.
+-------   33.35s  event.type: text -------
+
+-------   33.40s  event.type: content_block_delta -------
+
+6. Start **re
+-------   33.40s  event.type: text -------
+
+-------   33.45s  event.type: content_block_delta -------
+verse replication** (
+-------   33.45s  event.type: text -------
+
+-------   33.50s  event.type: content_block_delta -------
+target → source) for r
+-------   33.50s  event.type: text -------
+
+-------   33.55s  event.type: content_block_delta -------
+ollback.
+7.
+-------   33.55s  event.type: text -------
+
+-------   33.60s  event.type: content_block_delta -------
+ Release held writes.
+-------   33.60s  event.type: text -------
+
+-------   33.65s  event.type: content_block_delta -------
+ Total freeze is
+-------   33.65s  event.type: text -------
+
+-------   33.70s  event.type: content_block_delta -------
+ typically 2–30
+-------   33.70s  event.type: text -------
+
+-------   33.74s  event.type: content_block_delta -------
+ seconds
+-------   33.74s  event.type: text -------
+
+-------   33.79s  event.type: content_block_delta -------
+.
+
+###
+-------   33.79s  event.type: text -------
+
+-------   33.84s  event.type: content_block_delta -------
+ Option B: True
+-------   33.84s  event.type: text -------
+
+-------   33.88s  event.type: content_block_delta -------
+ Zero-
+-------   33.88s  event.type: text -------
+
+-------   33.93s  event.type: content_block_delta -------
+Freeze
+-------   33.93s  event.type: text -------
+
+-------   33.97s  event.type: content_block_delta -------
+
+
+Use this
+-------   33.97s  event.type: text -------
+
+-------   34.02s  event.type: content_block_delta -------
+ if even secon
+-------   34.02s  event.type: text -------
+
+-------   34.07s  event.type: content_block_delta -------
+ds are unacce
+-------   34.07s  event.type: text -------
+
+-------   34.13s  event.type: content_block_delta -------
+ptable.
+
+-
+-------   34.13s  event.type: text -------
+
+-------   34.19s  event.type: content_block_delta -------
+ Requires confl
+-------   34.19s  event.type: text -------
+
+-------   34.24s  event.type: content_block_delta -------
+ict-free ID
+-------   34.24s  event.type: text -------
+
+-------   34.30s  event.type: content_block_delta -------
+s: UUI
+-------   34.30s  event.type: text -------
+
+-------   34.35s  event.type: content_block_delta -------
+Ds/UL
+-------   34.35s  event.type: text -------
+
+-------   34.40s  event.type: content_block_delta -------
+IDs, or
+-------   34.40s  event.type: text -------
+
+-------   34.45s  event.type: content_block_delta -------
+ disjoint 
+-------   34.45s  event.type: text -------
+
+-------   34.50s  event.type: content_block_delta -------
+ID ranges per
+-------   34.50s  event.type: text -------
+
+-------   34.54s  event.type: content_block_delta -------
+ side.
+-
+-------   34.54s  event.type: text -------
+
+-------   34.59s  event.type: content_block_delta -------
+ Run a short period of
+-------   34.59s  event.type: text -------
+
+-------   34.64s  event.type: content_block_delta -------
+ **bidirect
+-------   34.64s  event.type: text -------
+
+-------   34.69s  event.type: content_block_delta -------
+ional replication** with
+-------   34.69s  event.type: text -------
+
+-------   34.74s  event.type: content_block_delta -------
+ loop prevention
+-------   34.74s  event.type: text -------
+
+-------   34.79s  event.type: content_block_delta -------
+, or route writes
+-------   34.79s  event.type: text -------
+
+-------   34.84s  event.type: content_block_delta -------
+ per order ID so
+-------   34.84s  event.type: text -------
+
+-------   34.90s  event.type: content_block_delta -------
+ any single order is written in
+-------   34.90s  event.type: text -------
+
+-------   34.94s  event.type: content_block_delta -------
+ only one place at a
+-------   34.94s  event.type: text -------
+
+-------   34.98s  event.type: content_block_delta -------
+ time.
+- This
+-------   34.98s  event.type: text -------
+
+-------   35.03s  event.type: content_block_delta -------
+ is significantly more
+-------   35.03s  event.type: text -------
+
+-------   35.08s  event.type: content_block_delta -------
+ complex and riskier
+-------   35.08s  event.type: text -------
+
+-------   35.13s  event.type: content_block_delta -------
+. Only choose it
+-------   35.13s  event.type: text -------
+
+-------   35.19s  event.type: content_block_delta -------
+ if the business truly requ
+-------   35.19s  event.type: text -------
+
+-------   35.24s  event.type: content_block_delta -------
+ires it.
+
+---
+-------   35.24s  event.type: text -------
+
+-------   35.29s  event.type: content_block_delta -------
+
+
+## Phase 6
+-------   35.29s  event.type: text -------
+
+-------   35.34s  event.type: content_block_delta -------
+: Soak and
+-------   35.34s  event.type: text -------
+
+-------   35.39s  event.type: content_block_delta -------
+ Rollback Window (
+-------   35.39s  event.type: text -------
+
+-------   35.47s  event.type: content_block_delta -------
+1–2 wee
+-------   35.47s  event.type: text -------
+
+-------   35.50s  event.type: content_block_delta -------
+ks)
+
+- Re
+-------   35.50s  event.type: text -------
+
+-------   35.54s  event.type: content_block_delta -------
+verse replication
+-------   35.54s  event.type: text -------
+
+-------   35.58s  event.type: content_block_delta -------
+ keeps the
+-------   35.58s  event.type: text -------
+
+-------   35.63s  event.type: content_block_delta -------
+ source current. **
+-------   35.63s  event.type: text -------
+
+-------   35.68s  event.type: content_block_delta -------
+Rollback is
+-------   35.68s  event.type: text -------
+
+-------   35.73s  event.type: content_block_delta -------
+ a flag flip
+-------   35.73s  event.type: text -------
+
+-------   35.78s  event.type: content_block_delta -------
+** plus the same
+-------   35.78s  event.type: text -------
+
+-------   35.84s  event.type: content_block_delta -------
+ brief freeze
+-------   35.84s  event.type: text -------
+
+-------   35.89s  event.type: content_block_delta -------
+ in reverse.
+-------   35.89s  event.type: text -------
+
+-------   35.94s  event.type: content_block_delta -------
+
+- Keep
+-------   35.94s  event.type: text -------
+
+-------   35.99s  event.type: content_block_delta -------
+ running checksums peri
+-------   35.99s  event.type: text -------
+
+-------   36.05s  event.type: content_block_delta -------
+odically.
+-
+-------   36.05s  event.type: text -------
+
+-------   36.10s  event.type: content_block_delta -------
+ Watch for st
+-------   36.10s  event.type: text -------
+
+-------   36.14s  event.type: content_block_delta -------
+ragglers:
+-------   36.14s  event.type: text -------
+
+-------   36.18s  event.type: content_block_delta -------
+ cron job
+-------   36.18s  event.type: text -------
+
+-------   36.23s  event.type: content_block_delta -------
+s, ETL
+-------   36.23s  event.type: text -------
+
+-------   36.28s  event.type: content_block_delta -------
+, or reporting
+-------   36.28s  event.type: text -------
+
+-------   36.34s  event.type: content_block_delta -------
+ still hitting the
+-------   36.34s  event.type: text -------
+
+-------   36.39s  event.type: content_block_delta -------
+ old table. Rev
+-------   36.39s  event.type: text -------
+
+-------   36.44s  event.type: content_block_delta -------
+oke write grants
+-------   36.44s  event.type: text -------
+
+-------   36.49s  event.type: content_block_delta -------
+ on the old table to
+-------   36.49s  event.type: text -------
+
+-------   36.54s  event.type: content_block_delta -------
+ make them fail lo
+-------   36.54s  event.type: text -------
+
+-------   36.60s  event.type: content_block_delta -------
+udly. Don
+-------   36.60s  event.type: text -------
+
+-------   36.65s  event.type: content_block_delta -------
+'t wait for some
+-------   36.65s  event.type: text -------
+
+-------   36.70s  event.type: content_block_delta -------
+one to notice data
+-------   36.70s  event.type: text -------
+
+-------   36.74s  event.type: content_block_delta -------
+ drift.
+
+---
+-------   36.74s  event.type: text -------
+
+-------   36.78s  event.type: content_block_delta -------
+
+
+## Phase
+-------   36.78s  event.type: text -------
+
+-------   36.83s  event.type: content_block_delta -------
+ 7: Decomm
+-------   36.83s  event.type: text -------
+
+-------   36.88s  event.type: content_block_delta -------
+ission
+
+- Stop
+-------   36.88s  event.type: text -------
+
+-------   36.94s  event.type: content_block_delta -------
+ reverse replication and
+-------   36.94s  event.type: text -------
+
+-------   36.99s  event.type: content_block_delta -------
+ drop replication slots
+-------   36.99s  event.type: text -------
+
+-------   37.04s  event.type: content_block_delta -------
+. In Postgres
+-------   37.04s  event.type: text -------
+
+-------   37.09s  event.type: content_block_delta -------
+, a forgotten
+-------   37.09s  event.type: text -------
+
+-------   37.14s  event.type: content_block_delta -------
+ slot will fill the
+-------   37.14s  event.type: text -------
+
+-------   37.19s  event.type: content_block_delta -------
+ disk.
+-
+-------   37.19s  event.type: text -------
+
+-------   37.25s  event.type: content_block_delta -------
+ Rename the old table (
+-------   37.25s  event.type: text -------
+
+-------   37.30s  event.type: content_block_delta -------
+`orders_old_
+-------   37.30s  event.type: text -------
+
+-------   37.35s  event.type: content_block_delta -------
+YYYYMM
+-------   37.35s  event.type: text -------
+
+-------   37.39s  event.type: content_block_delta -------
+DD`) rather
+-------   37.39s  event.type: text -------
+
+-------   37.44s  event.type: content_block_delta -------
+ than dropping it imm
+-------   37.44s  event.type: text -------
+
+-------   37.49s  event.type: content_block_delta -------
+ediately. Drop
+-------   37.49s  event.type: text -------
+
+-------   37.54s  event.type: content_block_delta -------
+ it after a final backup
+-------   37.54s  event.type: text -------
+
+-------   37.58s  event.type: content_block_delta -------
+ and agreed retention
+-------   37.58s  event.type: text -------
+
+-------   37.63s  event.type: content_block_delta -------
+.
+- Remove
+-------   37.63s  event.type: text -------
+
+-------   37.68s  event.type: content_block_delta -------
+ feature flags and d
+-------   37.68s  event.type: text -------
+
+-------   37.73s  event.type: content_block_delta -------
+ual-path code.
+-------   37.73s  event.type: text -------
+
+-------   37.78s  event.type: content_block_delta -------
+
+
+---
+
+## Top Ris
+-------   37.78s  event.type: text -------
+
+-------   37.84s  event.type: content_block_delta -------
+ks and Mitigations
+-------   37.84s  event.type: text -------
+
+-------   37.90s  event.type: content_block_delta -------
+
+
+| Risk |
+-------   37.90s  event.type: text -------
+
+-------   37.94s  event.type: content_block_delta -------
+ Mitigation |
+-------   37.94s  event.type: text -------
+
+-------   37.98s  event.type: content_block_delta -------
+
+|---|---
+-------   37.98s  event.type: text -------
+
+-------   38.03s  event.type: content_block_delta -------
+|
+| Source dis
+-------   38.03s  event.type: text -------
+
+-------   38.08s  event.type: content_block_delta -------
+k fills from retained
+-------   38.08s  event.type: text -------
+
+-------   38.14s  event.type: content_block_delta -------
+ WAL/binl
+-------   38.14s  event.type: text -------
+
+-------   38.19s  event.type: content_block_delta -------
+og | Alert on
+-------   38.19s  event.type: text -------
+
+-------   38.24s  event.type: content_block_delta -------
+ slot lag and ret
+-------   38.24s  event.type: text -------
+
+-------   38.29s  event.type: content_block_delta -------
+ained bytes; have
+-------   38.29s  event.type: text -------
+
+-------   38.34s  event.type: content_block_delta -------
+ a runbook to dr
+-------   38.34s  event.type: text -------
+
+-------   38.40s  event.type: content_block_delta -------
+op the slot and rest
+-------   38.40s  event.type: text -------
+
+-------   38.45s  event.type: content_block_delta -------
+art |
+| S
+-------   38.45s  event.type: text -------
+
+-------   38.50s  event.type: content_block_delta -------
+equence collisions after
+-------   38.50s  event.type: text -------
+
+-------   38.54s  event.type: content_block_delta -------
+ cutover |
+-------   38.54s  event.type: text -------
+
+-------   38.58s  event.type: content_block_delta -------
+ Bump sequences
+-------   38.58s  event.type: text -------
+
+-------   38.63s  event.type: content_block_delta -------
+ with a margin; pr
+-------   38.63s  event.type: text -------
+
+-------   38.68s  event.type: content_block_delta -------
+efer UUID/
+-------   38.69s  event.type: text -------
+
+-------   38.74s  event.type: content_block_delta -------
+ULID long-term
+-------   38.74s  event.type: text -------
+
+-------   38.79s  event.type: content_block_delta -------
+ |
+| Silent
+-------   38.79s  event.type: text -------
+
+-------   38.84s  event.type: content_block_delta -------
+ data drift (collation
+-------   38.84s  event.type: text -------
+
+-------   38.89s  event.type: content_block_delta -------
+, timezones, prec
+-------   38.89s  event.type: text -------
+
+-------   38.94s  event.type: content_block_delta -------
+ision) | Checks
+-------   38.94s  event.type: text -------
+
+-------   38.99s  event.type: content_block_delta -------
+ums plus shadow
+-------   38.99s  event.type: text -------
+
+-------   39.05s  event.type: content_block_delta -------
+ reads before any cut
+-------   39.05s  event.type: text -------
+
+-------   39.10s  event.type: content_block_delta -------
+over |
+| Large
+-------   39.10s  event.type: text -------
+
+-------   39.14s  event.type: content_block_delta -------
+ transactions st
+-------   39.14s  event.type: text -------
+
+-------   39.18s  event.type: content_block_delta -------
+alling CD
+-------   39.18s  event.type: text -------
+
+-------   39.23s  event.type: content_block_delta -------
+C | Find and
+-------   39.23s  event.type: text -------
+
+-------   39.28s  event.type: content_block_delta -------
+ split batch job
+-------   39.28s  event.type: text -------
+
+-------   39.34s  event.type: content_block_delta -------
+s beforehand
+-------   39.34s  event.type: text -------
+
+-------   39.39s  event.type: content_block_delta -------
+; pause them during
+-------   39.39s  event.type: text -------
+
+-------   39.44s  event.type: content_block_delta -------
+ the migration |
+-------   39.44s  event.type: text -------
+
+-------   39.49s  event.type: content_block_delta -------
+
+| DDL during
+-------   39.49s  event.type: text -------
+
+-------   39.54s  event.type: content_block_delta -------
+ migration breaks
+-------   39.54s  event.type: text -------
+
+-------   39.60s  event.type: content_block_delta -------
+ replication | Sch
+-------   39.60s  event.type: text -------
+
+-------   39.65s  event.type: content_block_delta -------
+ema freeze on
+-------   39.65s  event.type: text -------
+
+-------   39.70s  event.type: content_block_delta -------
+ `orders` for
+-------   39.70s  event.type: text -------
+
+-------   39.75s  event.type: content_block_delta -------
+ the duration |
+-------   39.75s  event.type: text -------
+
+-------   39.79s  event.type: content_block_delta -------
+
+| For
+-------   39.79s  event.type: text -------
+
+-------   39.84s  event.type: content_block_delta -------
+gotten writ
+-------   39.84s  event.type: text -------
+
+-------   39.89s  event.type: content_block_delta -------
+er still hit
+-------   39.89s  event.type: text -------
+
+-------   39.94s  event.type: content_block_delta -------
+ting old DB
+-------   39.94s  event.type: text -------
+
+-------   39.99s  event.type: content_block_delta -------
+ | Revo
+-------   39.99s  event.type: text -------
+
+-------   40.03s  event.type: content_block_delta -------
+ke write permiss
+-------   40.03s  event.type: text -------
+
+-------   40.08s  event.type: content_block_delta -------
+ions post-c
+-------   40.08s  event.type: text -------
+
+-------   40.13s  event.type: content_block_delta -------
+utover |
+-------   40.13s  event.type: text -------
+
+-------   40.18s  event.type: content_block_delta -------
+
+| Target slower
+-------   40.18s  event.type: text -------
+
+-------   40.24s  event.type: content_block_delta -------
+ (cold cache
+-------   40.24s  event.type: text -------
+
+-------   40.30s  event.type: content_block_delta -------
+, missing stats
+-------   40.30s  event.type: text -------
+
+-------   40.34s  event.type: content_block_delta -------
+) | `AN
+-------   40.34s  event.type: text -------
+
+-------   40.39s  event.type: content_block_delta -------
+ALYZE`
+-------   40.39s  event.type: text -------
+
+-------   40.43s  event.type: content_block_delta -------
+, cache warming
+-------   40.43s  event.type: text -------
+
+-------   40.49s  event.type: content_block_delta -------
+ via shadow re
+-------   40.49s  event.type: text -------
+
+-------   40.53s  event.type: content_block_delta -------
+ads, gradual read
+-------   40.53s  event.type: text -------
+
+-------   40.58s  event.type: content_block_delta -------
+ shift |
+
+---
+-------   40.58s  event.type: text -------
+
+-------   40.63s  event.type: content_block_delta -------
+
+
+## Rough Tim
+-------   40.63s  event.type: text -------
+
+-------   40.69s  event.type: content_block_delta -------
+eline
+
+| Ph
+-------   40.69s  event.type: text -------
+
+-------   40.74s  event.type: content_block_delta -------
+ase | Duration |
+-------   40.74s  event.type: text -------
+
+-------   40.79s  event.type: content_block_delta -------
+
+|---|---|
+-------   40.79s  event.type: text -------
+
+-------   40.85s  event.type: content_block_delta -------
+
+| Discovery
+-------   40.85s  event.type: text -------
+
+-------   40.90s  event.type: content_block_delta -------
+ and prep | 1
+-------   40.90s  event.type: text -------
+
+-------   40.95s  event.type: content_block_delta -------
+–2 weeks
+-------   40.95s  event.type: text -------
+
+-------   41.00s  event.type: content_block_delta -------
+ |
+| Snap
+-------   41.00s  event.type: text -------
+
+-------   41.04s  event.type: content_block_delta -------
+shot and backfill
+-------   41.04s  event.type: text -------
+
+-------   41.09s  event.type: content_block_delta -------
+ | 1–3 
+-------   41.09s  event.type: text -------
+
+-------   41.14s  event.type: content_block_delta -------
+days |
+| Cat
+-------   41.14s  event.type: text -------
+
+-------   41.18s  event.type: content_block_delta -------
+ch-up, soak
+-------   41.18s  event.type: text -------
+
+-------   41.23s  event.type: content_block_delta -------
+, verification | 3
+-------   41.23s  event.type: text -------
+
+-------   41.28s  event.type: content_block_delta -------
+–7 days |
+-------   41.28s  event.type: text -------
+
+-------   41.33s  event.type: content_block_delta -------
+
+| Read shift |
+-------   41.33s  event.type: text -------
+
+-------   41.38s  event.type: content_block_delta -------
+ 2–5 days |
+-------   41.38s  event.type: text -------
+
+-------   41.44s  event.type: content_block_delta -------
+
+| Write cutover
+-------   41.44s  event.type: text -------
+
+-------   41.50s  event.type: content_block_delta -------
+ | 1 hour window
+-------   41.50s  event.type: text -------
+
+-------   41.54s  event.type: content_block_delta -------
+ (seconds of
+-------   41.54s  event.type: text -------
+
+-------   41.58s  event.type: content_block_delta -------
+ impact) |
+-------   41.58s  event.type: text -------
+
+-------   41.63s  event.type: content_block_delta -------
+
+| Rollback
+-------   41.63s  event.type: text -------
+
+-------   41.68s  event.type: content_block_delta -------
+ soak | 1–
+-------   41.68s  event.type: text -------
+
+-------   41.73s  event.type: content_block_delta -------
+2 weeks |
+-------   41.73s  event.type: text -------
+
+-------   41.78s  event.type: content_block_delta -------
+
+| Decommission
+-------   41.78s  event.type: text -------
+
+-------   41.84s  event.type: content_block_delta -------
+ | after soak |
+-------   41.84s  event.type: text -------
+
+-------   41.89s  event.type: content_block_delta -------
+
+
+---
+
+## Variants
+-------   41.89s  event.type: text -------
+
+-------   41.94s  event.type: content_block_delta -------
+
+
+- **In-place
+-------   41.94s  event.type: text -------
+
+-------   41.99s  event.type: content_block_delta -------
+ schema change or reb
+-------   41.99s  event.type: text -------
+
+-------   42.05s  event.type: content_block_delta -------
+uild on the same D
+-------   42.05s  event.type: text -------
+
+-------   42.10s  event.type: content_block_delta -------
+B:** use online sch
+-------   42.10s  event.type: text -------
+
+-------   42.15s  event.type: content_block_delta -------
+ema change tools such
+-------   42.15s  event.type: text -------
+
+-------   42.19s  event.type: content_block_delta -------
+ as gh-
+-------   42.19s  event.type: text -------
+
+-------   42.24s  event.type: content_block_delta -------
+ost or pt-
+-------   42.24s  event.type: text -------
+
+-------   42.29s  event.type: content_block_delta -------
+online-schema-
+-------   42.29s  event.type: text -------
+
+-------   42.33s  event.type: content_block_delta -------
+change (MySQ
+-------   42.33s  event.type: text -------
+
+-------   42.38s  event.type: content_block_delta -------
+L), or pg
+-------   42.38s  event.type: text -------
+
+-------   42.43s  event.type: content_block_delta -------
+_repack or a
+-------   42.43s  event.type: text -------
+
+-------   42.47s  event.type: content_block_delta -------
+ shadow-table
+-------   42.47s  event.type: text -------
+
+-------   42.53s  event.type: content_block_delta -------
+-plus-trig
+-------   42.53s  event.type: text -------
+
+-------   42.59s  event.type: content_block_delta -------
+ger approach (Post
+-------   42.59s  event.type: text -------
+
+-------   42.64s  event.type: content_block_delta -------
+gres). These follow
+-------   42.64s  event.type: text -------
+
+-------   42.70s  event.type: content_block_delta -------
+ the same copy + cap
+-------   42.70s  event.type: text -------
+
+-------   42.75s  event.type: content_block_delta -------
+ture + atomic
+-------   42.75s  event.type: text -------
+
+-------   42.80s  event.type: content_block_delta -------
+-rename patt
+-------   42.80s  event.type: text -------
+
+-------   42.85s  event.type: content_block_delta -------
+ern.
+- **
+-------   42.85s  event.type: text -------
+
+-------   42.90s  event.type: content_block_delta -------
+Partitioning
+-------   42.90s  event.type: text -------
+
+-------   42.95s  event.type: content_block_delta -------
+ in Postgres
+-------   42.95s  event.type: text -------
+
+-------   43.00s  event.type: content_block_delta -------
+:** create a part
+-------   43.00s  event.type: text -------
+
+-------   43.05s  event.type: content_block_delta -------
+itioned table,
+-------   43.05s  event.type: text -------
+
+-------   43.10s  event.type: content_block_delta -------
+ attach the existing
+-------   43.10s  event.type: text -------
+
+-------   43.15s  event.type: content_block_delta -------
+ table as a partition
+-------   43.15s  event.type: text -------
+
+-------   43.20s  event.type: content_block_delta -------
+ (validate the const
+-------   43.20s  event.type: text -------
+
+-------   43.25s  event.type: content_block_delta -------
+raint first to av
+-------   43.25s  event.type: text -------
+
+-------   43.30s  event.type: content_block_delta -------
+oid a long l
+-------   43.30s  event.type: text -------
+
+-------   43.34s  event.type: content_block_delta -------
+ock), and route
+-------   43.34s  event.type: text -------
+
+-------   43.39s  event.type: content_block_delta -------
+ new data into new part
+-------   43.39s  event.type: text -------
+
+-------   43.44s  event.type: content_block_delta -------
+itions. This av
+-------   43.44s  event.type: text -------
+
+-------   43.49s  event.type: content_block_delta -------
+oids copying 
+-------   43.49s  event.type: text -------
+
+-------   43.54s  event.type: content_block_delta -------
+2 TB at
+-------   43.54s  event.type: text -------
+
+-------   43.59s  event.type: content_block_delta -------
+ all.
+- **
+-------   43.59s  event.type: text -------
+
+-------   43.64s  event.type: content_block_delta -------
+Archival split:
+-------   43.64s  event.type: text -------
+
+-------   43.70s  event.type: content_block_delta -------
+** if most of the
+-------   43.70s  event.type: text -------
+
+-------   43.75s  event.type: content_block_delta -------
+ 2 TB
+-------   43.75s  event.type: text -------
+
+-------   43.80s  event.type: content_block_delta -------
+ is old, immut
+-------   43.80s  event.type: text -------
+
+-------   43.85s  event.type: content_block_delta -------
+able orders, move
+-------   43.85s  event.type: text -------
+
+-------   43.90s  event.type: content_block_delta -------
+ only the cold data
+-------   43.90s  event.type: text -------
+
+-------   43.94s  event.type: content_block_delta -------
+ (much simpler
+-------   43.94s  event.type: text -------
+
+-------   43.99s  event.type: content_block_delta -------
+, since it has no
+-------   43.99s  event.type: text -------
+
+-------   44.04s  event.type: content_block_delta -------
+ writes) and ke
+-------   44.04s  event.type: text -------
+
+-------   44.08s  event.type: content_block_delta -------
+ep hot data in
+-------   44.08s  event.type: text -------
+
+-------   44.13s  event.type: content_block_delta -------
+ place.
+
+If you
+-------   44.13s  event.type: text -------
+
+-------   44.17s  event.type: content_block_delta -------
+ tell me the source
+-------   44.17s  event.type: text -------
+
+-------   44.22s  event.type: content_block_delta -------
+ and target (engine
+-------   44.22s  event.type: text -------
+
+-------   44.28s  event.type: content_block_delta -------
+, versions, managed
+-------   44.28s  event.type: text -------
+
+-------   44.33s  event.type: content_block_delta -------
+ or self-hosted
+-------   44.33s  event.type: text -------
+
+-------   44.39s  event.type: content_block_delta -------
+), peak write rate
+-------   44.39s  event.type: text -------
+
+-------   44.44s  event.type: content_block_delta -------
+, and whether a few
+-------   44.44s  event.type: text -------
+
+-------   44.50s  event.type: content_block_delta -------
+ seconds of write lat
+-------   44.50s  event.type: text -------
+
+-------   44.54s  event.type: content_block_delta -------
+ency is acceptable
+-------   44.54s  event.type: text -------
+
+-------   44.59s  event.type: content_block_delta -------
+, I can turn this
+-------   44.59s  event.type: text -------
+
+-------   44.64s  event.type: content_block_delta -------
+ into a concrete runb
+-------   44.64s  event.type: text -------
+
+-------   44.70s  event.type: content_block_delta -------
+ook with exact commands.
+-------   44.70s  event.type: text -------
+
+-------   44.75s  event.type: content_block_stop -------
+
+-------   44.75s  event.type: message_delta -------
+
+-------   44.75s  event.type: message_stop -------
