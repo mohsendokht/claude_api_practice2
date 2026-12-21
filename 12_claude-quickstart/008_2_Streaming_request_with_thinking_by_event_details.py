@@ -15,7 +15,7 @@ t0 = time.perf_counter()
 # Output goes to this file (relative to the folder the script is run from)
 # instead of the terminal. Mode "w" overwrites it if it already exists; utf-8
 # avoids UnicodeEncodeError on Windows for characters outside cp1252.
-OUTPUT_FILE = "008_stream_output.txt"
+OUTPUT_FILE = "008_2_StreamOutput.txt"
 
 with open(OUTPUT_FILE, "w", encoding="utf-8") as out, client.messages.stream(
     model="claude-opus-5-5",
