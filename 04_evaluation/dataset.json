@@ -1,11 +1,17 @@
 [
   {
-    "task": "Write a Python function that takes an AWS ARN string and extracts the region from it. The function should return the region code (e.g., 'us-east-1') or None if the ARN is invalid."
+    "task": "Parse an AWS S3 bucket name from an S3 URI (e.g., 's3://my-bucket/path/to/file.txt') and extract only the bucket name",
+    "format": "regex",
+    "solution_criteria": "Should correctly extract 'my-bucket' from various S3 URI formats and handle edge cases like URIs with or without trailing slashes"
   },
   {
-    "task": "Create a JSON object representing an AWS IAM policy that allows read-only access to a specific S3 bucket named 'my-app-logs'. The policy should allow s3:GetObject and s3:ListBucket actions."
+    "task": "Create a CloudFormation template JSON that defines a simple AWS Lambda function resource with basic configuration (function name, runtime, and IAM role ARN)",
+    "format": "json",
+    "solution_criteria": "Must include valid CloudFormation syntax with Type as 'AWS::Lambda::Function', valid runtime value, and all required properties properly formatted"
   },
   {
-    "task": "Write a regex pattern that validates AWS S3 bucket names according to AWS naming rules: 3-63 characters long, only lowercase letters, numbers, hyphens, and periods, must start and end with a letter or number, and cannot have consecutive periods."
+    "task": "Write a Python function that takes an AWS IAM policy document (as a dict) and returns a list of all IAM actions (e.g., 's3:GetObject') granted in the policy",
+    "format": "python",
+    "solution_criteria": "Should handle nested policy structures with multiple statements, extract actions from both Allow and Deny statements, and handle wildcard actions correctly"
   }
 ]
