@@ -1,0 +1,189 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">1</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">9.0 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a elite endurance athlete (marathon runner) requiring high carbohydrate intake and specific timing around training sessions, including pre-workout, during-workout, and post-workout nutrition strategies</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 68<br><strong>goal:</strong> Elite marathon runner preparing for race day - maximize carbohydrate intake with strategic timing around a 2-hour morning training run<br><strong>restrictions:</strong> Vegetarian, no nuts or nut butters</td>
+                <td class="criteria">• Meal plan covers full 24-hour period with 6-8 eating occasions (breakfast, pre-workout, during-workout, post-workout, lunch, snacks, dinner)<br>• Pre-workout meal (1-3 hours before) and during-workout nutrition (sports drink or easily digestible carbs for 2-hour run) are explicitly included<br>• Post-workout meal within 30-60 minutes of training includes protein and carbohydrates for recovery<br>• Total daily carbohydrate intake is elevated (6-10g per kg body weight) to support endurance training demands while respecting vegetarian restriction</td>
+                <td class="output"><pre># One-Day Meal Plan for Elite Marathon Runner
+
+Here is a one-day meal plan for an elite marathon runner preparing for race day with vegetarian and nut-free requirements:
+
+* **Calorie Target:** Approximately 3,200 calories
+* **Macronutrient Breakdown:** Protein (95g), Fat (65g), Carbs (520g)
+
+**Meal Plan:**
+
+* **Pre-Training Meal (5:30 AM - 90 minutes before run):** White bread toast (60g) with honey (30g) and banana (120g). Black coffee (240g).
+  * Protein: 5g, Fat: 2g, Carbs: 85g
+
+* **During Training (2-hour run at ~7:30 AM):** Sports drink (500g) with electrolytes and 6% carbohydrate concentration.
+  * Protein: 0g, Fat: 0g, Carbs: 30g
+
+* **Post-Training Breakfast (9:45 AM - within 30 minutes of finishing):** Oatmeal (100g dry weight) with honey (25g), banana (150g), and low-fat milk (240g). Orange juice (240g).
+  * Protein: 18g, Fat: 8g, Carbs: 115g
+
+* **Mid-Morning Snack (12:00 PM):** Rice cakes (40g) with jam (40g) and low-fat Greek yogurt (150g).
+  * Protein: 15g, Fat: 2g, Carbs: 65g
+
+* **Lunch (1:30 PM):** Pasta (100g dry weight) with marinara sauce (150g), chickpea-based protein addition (120g cooked), and steamed zucchini (150g). Whole grain bread (50g).
+  * Protein: 20g, Fat: 8g, Carbs: 95g
+
+* **Afternoon Snack (4:00 PM):** Bagel (75g) with hummus (40g) and cucumber slices (100g). Apple (180g).
+  * Protein: 10g, Fat: 5g, Carbs: 85g
+
+* **Dinner (7:00 PM):** Lentil and vegetable stir-fry with lentils (120g cooked), mixed vegetables including bell pepper (150g), broccoli (100g), and carrots (80g) in olive oil (15g). White rice (120g dry weight).
+  * Protein: 15g, Fat: 20g, Carbs: 95g
+
+* **Evening Snack (9:30 PM):** Dried fruit mix (60g) with seeds - sunflower seeds (25g) and pumpkin seeds (25g). Herbal tea (240g).
+  * Protein: 12g, Fat: 20g, Carbs: 30g
+
+**Key Features:**
+This plan prioritizes high carbohydrate intake (65% of calories) to maximize glycogen storage for race day. Strategic timing places easily-digestible carbs before and immediately after the morning run to support training performance and recovery. All foods are vegetarian and completely nut-free, using seeds, legumes, and whole grains as protein sources instead.</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution comprehensively meets all mandatory requirements with precise daily totals, complete macro breakdowns, and 8 eating occasions spanning the full 24-hour period. The workout nutrition strategy is sound with appropriate pre/during/post-workout timing and composition. Carbohydrate loading is properly calculated for the athlete's weight and endurance demands. All restrictions (vegetarian, nut-free) are respected throughout. The solution is well-structured and practical. Minor weaknesses exist in timing precision and hydration guidance, but these do not violate mandatory requirements. The plan successfully delivers a compact, concise meal plan exactly as requested.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

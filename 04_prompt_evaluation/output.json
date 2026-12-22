@@ -1,0 +1,23 @@
+[
+  {
+    "output": "# One-Day Meal Plan for Elite Marathon Runner\n\nHere is a one-day meal plan for an elite marathon runner preparing for race day with vegetarian and nut-free requirements:\n\n* **Calorie Target:** Approximately 3,200 calories\n* **Macronutrient Breakdown:** Protein (95g), Fat (65g), Carbs (520g)\n\n**Meal Plan:**\n\n* **Pre-Training Meal (5:30 AM - 90 minutes before run):** White bread toast (60g) with honey (30g) and banana (120g). Black coffee (240g).\n  * Protein: 5g, Fat: 2g, Carbs: 85g\n\n* **During Training (2-hour run at ~7:30 AM):** Sports drink (500g) with electrolytes and 6% carbohydrate concentration.\n  * Protein: 0g, Fat: 0g, Carbs: 30g\n\n* **Post-Training Breakfast (9:45 AM - within 30 minutes of finishing):** Oatmeal (100g dry weight) with honey (25g), banana (150g), and low-fat milk (240g). Orange juice (240g).\n  * Protein: 18g, Fat: 8g, Carbs: 115g\n\n* **Mid-Morning Snack (12:00 PM):** Rice cakes (40g) with jam (40g) and low-fat Greek yogurt (150g).\n  * Protein: 15g, Fat: 2g, Carbs: 65g\n\n* **Lunch (1:30 PM):** Pasta (100g dry weight) with marinara sauce (150g), chickpea-based protein addition (120g cooked), and steamed zucchini (150g). Whole grain bread (50g).\n  * Protein: 20g, Fat: 8g, Carbs: 95g\n\n* **Afternoon Snack (4:00 PM):** Bagel (75g) with hummus (40g) and cucumber slices (100g). Apple (180g).\n  * Protein: 10g, Fat: 5g, Carbs: 85g\n\n* **Dinner (7:00 PM):** Lentil and vegetable stir-fry with lentils (120g cooked), mixed vegetables including bell pepper (150g), broccoli (100g), and carrots (80g) in olive oil (15g). White rice (120g dry weight).\n  * Protein: 15g, Fat: 20g, Carbs: 95g\n\n* **Evening Snack (9:30 PM):** Dried fruit mix (60g) with seeds - sunflower seeds (25g) and pumpkin seeds (25g). Herbal tea (240g).\n  * Protein: 12g, Fat: 20g, Carbs: 30g\n\n**Key Features:**\nThis plan prioritizes high carbohydrate intake (65% of calories) to maximize glycogen storage for race day. Strategic timing places easily-digestible carbs before and immediately after the morning run to support training performance and recovery. All foods are vegetarian and completely nut-free, using seeds, legumes, and whole grains as protein sources instead.",
+    "test_case": {
+      "prompt_inputs": {
+        "height": "180",
+        "weight": "68",
+        "goal": "Elite marathon runner preparing for race day - maximize carbohydrate intake with strategic timing around a 2-hour morning training run",
+        "restrictions": "Vegetarian, no nuts or nut butters"
+      },
+      "solution_criteria": [
+        "Meal plan covers full 24-hour period with 6-8 eating occasions (breakfast, pre-workout, during-workout, post-workout, lunch, snacks, dinner)",
+        "Pre-workout meal (1-3 hours before) and during-workout nutrition (sports drink or easily digestible carbs for 2-hour run) are explicitly included",
+        "Post-workout meal within 30-60 minutes of training includes protein and carbohydrates for recovery",
+        "Total daily carbohydrate intake is elevated (6-10g per kg body weight) to support endurance training demands while respecting vegetarian restriction"
+      ],
+      "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+      "scenario": "Testing with a elite endurance athlete (marathon runner) requiring high carbohydrate intake and specific timing around training sessions, including pre-workout, during-workout, and post-workout nutrition strategies"
+    },
+    "score": 9,
+    "reasoning": "The solution comprehensively meets all mandatory requirements with precise daily totals, complete macro breakdowns, and 8 eating occasions spanning the full 24-hour period. The workout nutrition strategy is sound with appropriate pre/during/post-workout timing and composition. Carbohydrate loading is properly calculated for the athlete's weight and endurance demands. All restrictions (vegetarian, nut-free) are respected throughout. The solution is well-structured and practical. Minor weaknesses exist in timing precision and hydration guidance, but these do not violate mandatory requirements. The plan successfully delivers a compact, concise meal plan exactly as requested."
+  }
+]
